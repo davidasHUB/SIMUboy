@@ -1,0 +1,95 @@
+
+
+--#region requires
+
+
+require("BLAST/libs/tick")
+require("BLAST/Global")
+require("BLAST/functions")
+require("BLAST/tools")
+
+LOADER=require("BLAST/load_game")
+STATE_MANAGER=require("BLAST/state_manager")
+
+require("BLAST/state_class")
+
+OBJ_SPACE=require("BLAST/obj_space")
+OBJ_TYPES=require("BLAST/obj_manager")
+PARTICLES=require("BLAST/particles") 
+
+require("BLAST/objects")
+require("BLAST/enemies/Enemy")
+
+
+require("BLAST/game")
+require("BLAST/menu")
+require("BLAST/level_editor")
+
+GAME=Game_Class()
+MENU=Menu_Class()
+EDITOR=Level_Editor_Class()
+
+
+--#endregion
+
+local full=false
+local screens_sizes={[true]={1920,1080},[false]={1272,720}}
+
+
+local function to_full_screen()
+    full=not full 
+    Maid64.resize(screens_sizes[full][1],screens_sizes[full][2])
+    love.window.setFullscreen(full)    
+end
+
+local function init_rng(_seed)
+    Global.seed=os.clock()*10000
+    math.randomseed(Global.seed)
+    RNG_MANAGER:init(Global.seed)
+end
+
+
+local function setup()
+    love.graphics.setLineWidth(1)
+    love.graphics.setLineStyle("rough")
+    Maid64.setup(Global.screen.limit_x,Global.screen.limit_y)
+end
+
+---the most powefull game engine made by man kind
+---THE BLAST ENGINE!!!!!!!
+---@class BLAST
+BLAST=STATE_CLASS:extend()
+
+---GETTING READY FOR ACTION !!!!
+function BLAST:init()
+    setup()
+    init_rng()
+    STATE_MANAGER:push_state(GAME)
+end
+
+
+---TICKING THE CLOCK
+---@param dt number
+function BLAST:update(dt)
+    STATE_MANAGER:update(dt)
+end
+
+---BLASTINGGGGG!!!!
+function BLAST:draw()
+    STATE_MANAGER:draw()
+end
+
+function BLAST:press(key, scancode, isrepeat)
+    STATE_MANAGER:press(key, scancode, isrepeat)
+    if key=="f" then
+        to_full_screen()
+    end 
+end
+
+function BLAST:un_press(key, scancode)
+    STATE_MANAGER:un_press(key, scancode, isrepeat)
+end
+
+function BLAST:mouse_press(_x,_y,_btn)
+    STATE_MANAGER:mouse_press(_x,_y,_btn)
+end

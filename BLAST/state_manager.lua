@@ -1,0 +1,58 @@
+local STATE={}
+
+--[[
+    STATE_MANAGER
+]]--
+
+STATE.current_state=GAME
+STATE.image=love.graphics.newImage("images/Background.png")
+
+---comment push a state in the main game draw and update 
+---@param _state table
+function STATE:push_state(_state)
+    self.current_state=_state
+    self.current_state:init()
+end
+
+---updating the current state
+---@param delta number 
+function STATE:update(delta)
+    self.current_state:update(delta)
+end
+
+---drawing the current state shadows
+function STATE:draw_shadow()
+    
+end
+
+
+function STATE:cls()
+    
+end
+
+
+
+function STATE:draw()
+    Maid64.start_shadow()
+        self.current_state:draw_shadow()
+    Maid64.finish_shadow(self.image)
+
+    Maid64.start()
+        self.current_state:draw()
+    Maid64.finish()
+end
+
+function STATE:press(_key,_scancode,_isrepeat)
+    self.current_state:press(_key,_scancode,_isrepeat)
+end
+
+function STATE:un_press(_key,_scancode)
+    self.current_state:un_press(_key,_scancode)
+end
+
+function STATE:mouse_press(_x,_y,_btn)
+    self.current_state:mouse_press(_x,_y,_btn)    
+end
+
+
+return STATE

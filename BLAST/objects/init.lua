@@ -1,0 +1,7 @@
+require "BLAST/objects/base"
+require "BLAST/objects/camera"
+require "BLAST/objects/paralax"
+require "BLAST/objects/player"
+require "BLAST/objects/item"
+require "BLAST/objects/Map"
+require "BLAST/objects/ui"

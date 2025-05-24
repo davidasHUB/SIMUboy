@@ -1,0 +1,280 @@
+---@class MAP
+MAP=Class{}
+
+local limit_in_blocks={424/16,240/16}
+
+-- CONSTANTS
+
+local tile_type={}
+local block_type={
+    ["1/1/1"]="wall",
+    ["1/0/0"]="player",
+    ["0/1/0"]="enemy",
+    ["0/0/1"]="item",
+	["1/1/0"]="pipe",
+}
+
+
+
+
+
+
+function MAP:new()
+    
+    self.player={x=0,y=0}
+    self.limit_x=0
+    self.limit_y=0
+
+    self.block=Frame_picker(IMAGES["map"].image)
+    self.block:set_frame(1)
+
+
+
+    ---@alias map_obj {type:string,x:number,y:number} 
+    ---@type map_obj[]
+    self.spawns={}
+    self.BLOCK_DATA={}
+
+
+
+end
+
+function MAP:set_defalt_limit()
+	self.limit_x=limit_in_blocks[1]
+	self.limit_y=limit_in_blocks[2]
+end 
+
+
+
+---@param _x integer
+---@param _y integer
+---@param _map MAP
+local function out_bounds(_x,_y,_map)
+    return (
+        (_x<0) or 
+        (_x>_map.limit_x) or
+        (_y<0) or 
+        (_y>_map.limit_y) 
+    )
+end
+
+
+
+---@param _x integer
+---@param _y integer
+---@param _map MAP
+local function get_tiles_around(_x, _y,_map)
+  
+
+end
+
+
+---@param _map MAP
+local function auto_tile(_map)
+
+end
+
+function MAP:add_block(_x,_y,value)
+    self.BLOCK_DATA[_x.."/".._y]=(value or 1)
+end 
+
+function MAP:rem_block(_x,_y)
+    self.BLOCK_DATA[_x.."/".._y]=nil
+end 
+
+
+function MAP:clear()
+    self.player={x=0,y=0}
+    self.BLOCK_DATA={}
+    self.spawns={}
+end
+
+
+---@param _player PLAYER
+---@param _space OBJ_SPACE
+---@param _camera CAMERA
+function MAP:objects_load(_player,_space,_camera)
+    local camera_Box=Box(_camera.x,_camera.y,Global.screen.limit_x,Global.screen.limit_y)
+
+    _player.x=self.player.x
+    _player.y=self.player.y
+    _player:reset_player()
+    
+    _camera:set_pos(_player)
+
+    ---@type Box
+    
+
+    for i=1,#self.spawns do 
+        local obj=self.spawns[i]
+        local en=_space:add_object(OBJ_TYPES[obj.type](obj.x,obj.y))
+        _space:add_to_draw_obj(en,camera_Box)
+    end
+
+end
+
+
+function MAP:exist(_x,_y) 
+    return self.BLOCK_DATA[_x.."/".._y] and true or false
+end 
+
+function MAP:set_player_axis(other)
+    other.x=self.player.x
+    other.y=self.player.y
+end
+
+---return the position in tile/MAP space
+---@param _x number
+---@param _y number
+---@return integer
+---@return integer
+function MAP.to_map(_x,_y)
+    return flr(_x/Global.block_size),flr(_y/Global.block_size)
+end 
+
+local function out_image(_x,_y,_w,_h)
+	return(_x<0 or _y<0 or _x>_w or _y>_h)
+end 
+
+
+local function pipe_enum(_data,_x,_y,_w,_h)
+	
+	local right=false
+	local down=false
+	
+	local enum=2
+	
+	if not out_image(_x-1,_y,_w,_h) then
+		local r, g, b = _data:getPixel(_x-1,_y)
+        local pixel=block_type[r.."/"..g.."/"..b]
+		
+		if pixel=="pipe" then
+			right=true
+		end 
+	end 
+	
+	if not out_image(_x,_y-1,_w,_h) then
+		local r, g, b = _data:getPixel(_x,_y-1)
+        local pixel=block_type[r.."/"..g.."/"..b]
+		
+		if pixel=="pipe" then
+			down=true
+		end 
+	end
+	
+	if down and right then
+		enum=5
+	elseif right then
+		enum=3
+	elseif down then 
+		enum=4
+	end 
+	
+	
+	
+	
+	return enum
+end 
+
+function MAP:set_player_cords(_x,_y)
+	self.player.x=_x
+	self.player.y=_y
+end
+
+
+
+
+---load a the map from a image path
+---@param image string
+function MAP:load_map(image)
+    local imageData=love.image.newImageData(image)
+    local width,height=imageData:getDimensions()
+   
+    self.spawns={}
+
+    self.limit_x=width
+    self.limit_y=height
+    
+    for y = 1, height do
+        for x = 1, width do
+			local true_x,true_y=x-1, y-1
+            local r, g, b = imageData:getPixel(true_x,true_y)
+            local pixel=block_type[r.."/"..g.."/"..b]
+            if pixel then
+				
+				
+				
+				
+                if pixel=="wall" then 
+                    self:add_block(x-1,y-1)
+                elseif pixel=="player" then 
+                    self:set_player_cords((x-1)*Global.block_size,(y-1)*Global.block_size)
+                elseif pixel=="pipe" then 
+					local block_enum=pipe_enum(imageData,true_x,true_y,width,height)
+						
+					self:add_block(x-1,y-1,block_enum)
+					
+					
+				elseif pixel~=nil then 
+
+                    ---@type map_obj
+                    local obj={x=(x-1)*Global.block_size,y=(y-1)*Global.block_size,type=pixel}
+                    
+                    table.insert(self.spawns,obj)
+                end
+
+            end 
+        end
+    end
+
+end
+
+
+local function shadow_draw(_x,_y)
+    love.graphics.setColor(0,0,0,1)
+    love.graphics.rectangle("fill",_x,_y,Global.block_size,Global.block_size)
+    love.graphics.setColor(1,1,1,1)
+end
+
+
+function MAP:render(_cam)
+    local be={x=0,y=0}
+    local en={x=0,y=0}
+
+    be.x,be.y=self.to_map(_cam.x,_cam.y)
+    en.x,en.y=self.to_map(_cam.x+Global.screen.limit_x,_cam.y+Global.screen.limit_y)
+    
+
+    for i=be.x,en.x do 
+        for ii=be.y,en.y do 
+			local bv=self.BLOCK_DATA[i.."/"..ii]
+			
+            if bv then 
+                local _x,_y=_cam:in_world((i*Global.block_size),(ii*Global.block_size))
+                 self.block:set_frame(bv)
+				self.block:draw(_x,_y,1)
+            end 
+        end 
+    end 
+
+end 
+
+
+function MAP:render_shadow(_cam)
+    local be={x=0,y=0}
+    local en={x=0,y=0}
+
+    be.x,be.y=self.to_map(_cam.x,_cam.y)
+    en.x,en.y=self.to_map(_cam.x+Global.screen.limit_x,_cam.y+Global.screen.limit_y)
+    
+
+    for i=be.x-1,en.x do 
+        for ii=be.y-1,en.y do 
+            if self.BLOCK_DATA[i.."/"..ii] then 
+                local _x,_y=_cam:in_world((i*Global.block_size),(ii*Global.block_size))
+                shadow_draw(_x+Global.shadow_offset,_y+Global.shadow_offset)
+            end 
+        end 
+    end 
+
+end 

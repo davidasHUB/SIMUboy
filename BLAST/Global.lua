@@ -1,0 +1,103 @@
+---@diagnostic disable: lowercase-global
+
+Global={}
+Global.block_size=16
+Global.gravity=750
+Global.seed=0
+--424/y=240
+
+--320/240 
+--256x224
+Global.screen={
+	x=424*3,
+	y=240*3,
+	limit_x=424,
+	limit_y=240,
+	real_center_x=424/2,
+	real_center_y=240/2
+}
+
+Global.shadow_offset=4
+
+
+
+add=table.insert
+remove=table.remove
+
+ceil=math.ceil
+flr=math.floor 
+max=math.max 
+min=math.min 
+abs=math.abs
+rnd=math.random
+
+--- transforms a bool in to a number 1 if true 0 if false 
+---@param bool boolean
+---@return integer
+bool_to_num=function(bool)
+	return bool and 1 or 0
+end
+
+--- traforms a number in to a interger
+---@param num number
+---@return number?
+int=function(num)
+	local formatted = string.format("%d", num)
+	local n = tonumber(formatted)
+	return n
+end
+---if a number is greater than 0, returns 1, if is lower so is -1, if zero so is 0
+---@param num number
+---@return integer
+sign=function(num)
+	return num>0 and 1 or num<0 and -1 or 0
+end
+
+---split a text into a table
+---@param txt string
+---@param sep string
+---@param to_number boolean
+---@return table
+split=function(txt,sep,to_number)
+	local tab={}
+	local add=""
+	for i=1,#txt do 
+		local sb=txt:sub(i,i)
+		if sb~=sep then 
+			add=add..sb
+		else 
+			if not to_number then 
+				table.insert(tab,add)
+			else 
+				table.insert(tab,tonumber(add))
+			end 
+			add=""
+		end 
+
+		if i==#txt then 
+			if not to_number then 
+				table.insert(tab,add)
+			else 
+				table.insert(tab,tonumber(add))
+			end 
+		end 
+
+	end 
+	return tab 
+
+end 
+
+---pick a random value from the table provided
+---@param list table
+---@return any
+choose=function(list)
+	return list[rnd(1,#list)]
+end
+
+Maid64=require "BLAST/libs/maid64" 
+local class=require "BLAST/libs/classic"
+
+--- @param table table
+function Class(table)
+	return class:extend(table)
+end
