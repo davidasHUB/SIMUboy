@@ -39,28 +39,25 @@ function MAP:new()
 
 end
 
-function MAP:set_limit_x_by_defalt(_x)
+function MAP:add_limit_x_by_defalt(_x)
 	
-	if _x<limit_in_blocks[1] then
+	if (self.limit_x+_x)<limit_in_blocks[1] then
 		self.limit_x=limit_in_blocks[1]
 		return
 	end
 	
 	
-	self.limit_x=_x
+	self.limit_x=self.limit_x+_x
 end
 
-function MAP:set_limit_y_by_defalt(_y)
+function MAP:add_limit_y_by_defalt(_y)
 	
-	if _y<limit_in_blocks[2] then
+	if (self.limit_y+_y)<limit_in_blocks[2] then
 		self.limit_y=limit_in_blocks[2]
 		return
 	end
 	
-	
-	self.limit_y=_y
-	
-	
+	self.limit_y=self.limit_y+_y
 end
 
 function MAP:set_defalt_limit()

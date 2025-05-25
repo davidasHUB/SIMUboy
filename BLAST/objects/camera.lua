@@ -40,10 +40,8 @@ end
 function CAMERA_CLASS:limit(_map)
 	self.x=math.max(0,self.x)
 	self.x=math.min(((_map.limit_x+1)*Global.block_size)-Global.screen.limit_x-(Global.block_size),self.x)
-
 	self.y=math.max(0,self.y)
 	self.y=math.min(((_map.limit_y+1)*Global.block_size)-Global.screen.limit_y-(Global.block_size),self.y)
-
 end
 
 ---returns the position in camera space

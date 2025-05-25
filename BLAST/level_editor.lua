@@ -4,7 +4,9 @@ Level_Editor_Class=STATE_CLASS:extend()
 local STATE_ENUM={
 	block_select="{select}",
 	move_camera="move camera",
-	load_level="level play"
+	add_obj="{add obj}",
+	player_pos="set player",
+	change_level_size="change size"
 }
 
 
@@ -20,6 +22,11 @@ function Level_Editor_Class:new()
 	
 	self.mode=STATE_ENUM.block_select
 	
+end
+
+
+function Level_Editor_Class:change_mode(_mode)
+	self.mode=_mode
 end
 
 function Level_Editor_Class:init()
@@ -62,9 +69,11 @@ function Level_Editor_Class:draw()
 	self.cursor:draw(mx,my,1)
 	TEXT:draw(self.mode,0,0)
 	
-	TEXT:draw("{"..self.map.limit_x.."}",0,10)
-	TEXT:draw("{"..self.map.limit_y.."}",0,20)
 	
+	if self.mode==STATE_ENUM.change_level_size then
+		TEXT:draw("{0/"..self.map.limit_x.."}",0,15)
+		TEXT:draw("{0/"..self.map.limit_y.."}",0,25)
+	end 
 end
 
 
@@ -77,18 +86,7 @@ function Level_Editor_Class:add_block()
 		return 
 	end
 	
-	
-	if mpx>self.map.limit_x then
-		self.map.limit_x=mpx+1
-	end 
-	
-	if mpy>self.map.limit_y then
-		self.map.limit_y=mpy+1
-	end 
-	
-	
-    self.map.limit_y=mpy>self.map.limit_y and mpy or self.map.limit_y
-	
+
 	self.map:add_block(mpx,mpy,self.cursor.frame)
 end
 
@@ -106,41 +104,7 @@ function Level_Editor_Class:rem_block()
 		return 
 	end
 	
-	if mpx<self.map.limit_x then
-		local can_be_small=true
-		
-		
-		for i=0,self.map.limit_y do
-			if self.map:exist(self.map.limit_x,i) then
-				can_be_small=false
-				break
-			end
-		end 
-		
-		if can_be_small then
-			self.map:set_limit_x_by_defalt(self.map.limit_x-abs(self.map.limit_x-mpx))
-		end
-		
-		self.map:rem_block(mpx,mpy)
-	end
-	
-	if mpy<self.map.limit_y then
-		local can_be_small=true
-		
-		for i=0,self.map.limit_x do
-			if self.map:exist(i,self.map.limit_y) then
-				can_be_small=false
-				break
-			end
-		end 
-		
-		if can_be_small then 
-			self.map:set_limit_y_by_defalt(self.map.limit_y-abs(self.map.limit_y-mpy))
-		end
-		self.map:rem_block(mpx,mpy)
-	end 
-	
-	
+	self.map:rem_block(mpx,mpy)
 end
 
 
@@ -181,24 +145,47 @@ local function keyboard_mode(self,key)
 
 	
 	if key=="return" then 
-		self.mode=STATE_ENUM.move_camera
+		self:change_mode(STATE_ENUM.move_camera)
+		return
 	end 
 
 	if key=="right" then
 		self.cursor:next_frame()
-		if self.cursor.frame==11 then
-			self.cursor:next_frame()	
-		end 
 	end
 
 	if key=="left" then
 		self.cursor:back_frame()
-		if self.cursor.frame==11 then
-			self.cursor:back_frame()	
-		end 
+	end
+	
+end 
+
+
+local function change_level_size(self,key)
+	
+	
+	if key=="return" then 
+		self:change_mode(STATE_ENUM.block_select)
+		return
+	end 
+
+	if key=="right" then
+		self.map:add_limit_x_by_defalt(1)
 	end
 
-end 
+	if key=="left" then
+		self.map:add_limit_x_by_defalt(-1)
+	end
+	
+	if key=="up" then
+		self.map:add_limit_y_by_defalt(-1)
+	end
+
+	if key=="down" then
+		self.map:add_limit_y_by_defalt(1)
+	end
+	
+end
+
 
 
 
@@ -207,8 +194,8 @@ function Level_Editor_Class:press(key, scancode, isrepeat)
 
 	if self.mode==STATE_ENUM.block_select then
 		keyboard_mode(self,key)
-	elseif key=="return" then 
-		self.mode=STATE_ENUM.block_select
+	elseif self.mode==STATE_ENUM.change_level_size then
+		change_level_size(self,key)
 	end 
 	
 	if key=="c" then
@@ -218,6 +205,10 @@ function Level_Editor_Class:press(key, scancode, isrepeat)
 	if key=="p" then 
 		STATE_MANAGER:push_state(GAME)
 	end 
+	
+	if key=="r" then
+		self:change_mode(STATE_ENUM.change_level_size)
+	end
 	
 end
 

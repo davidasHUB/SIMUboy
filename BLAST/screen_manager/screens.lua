@@ -8,12 +8,16 @@ Screens.clear=Box(0,0,Global.screen.limit_x,Global.screen.limit_y)
 
 
 
+---shadow engine
+---@param self table
 function Screens.draw_shadows(self)
     self.Game.map:render_shadow(self.Game.cam)
     self.Game.player:draw_shadow(self.Game.cam)
     OBJ_SPACE:draw_shadows(self.Game.cam)
 end
 
+---normal game draw
+---@param self table
 function Screens.draw_game(self)
     self.Game.map:render(self.Game.cam)
     self.Game.player:draw(self.Game.cam)
@@ -21,6 +25,9 @@ function Screens.draw_game(self)
     UI:draw()     
 end 
 
+---normal game update
+---@param self table
+---@parem dt number
 function Screens.update_game(self,dt)
     
     local cords={x=(self.Game.player.x+self.Game.player.w/2)+1,y=self.Game.player.y+self.Game.player.h/2}
@@ -36,7 +43,7 @@ function Screens.update_game(self,dt)
 end 
 
 
----draw none
+---draws guess how many, (...) extacly...
 ---@param self table
 function Screens.draw_none(self)
 
