@@ -16,6 +16,7 @@ function Level_Editor_Class:new()
 	self.cursor=Frame_picker(IMAGES["map"].image)
 
 	self.map=MAP()
+	self.map:set_defalt_limit()
 	
 	self.mode=STATE_ENUM.block_select
 	
@@ -29,7 +30,7 @@ end
 
 function Level_Editor_Class:load_level()
 	GAME:give_map(self.map)
-	self.map:set_defalt_limit()
+	
 	self.map:set_player_cords(Global.screen.real_center_x,Global.screen.real_center_y)
 	
 	OBJ_SPACE:clear()
@@ -50,7 +51,7 @@ function Level_Editor_Class.to_map(_x,_y)
 end 
 
 function Level_Editor_Class:render_map()
-   self.map:render(self.cam)
+   self.map:render(self.cam,true)
 end 
 
 
@@ -61,6 +62,9 @@ function Level_Editor_Class:draw()
 	self.cursor:draw(mx,my,1)
 	TEXT:draw(self.mode,0,0)
 	
+	TEXT:draw("{"..self.map.limit_x.."}",0,10)
+	TEXT:draw("{"..self.map.limit_y.."}",0,20)
+	
 end
 
 
@@ -69,8 +73,21 @@ function Level_Editor_Class:add_block()
 
 	local mpx,mpy=self.to_map(xx,yy)
 	
-	self.map.limit_x=mpx>self.map.limit_x and mpx or self.map.limit_x
-    self.map.limit_y=mpy>self.map.limit_y and mpx or self.map.limit_y
+	if mpx<0 or mpy<0 then
+		return 
+	end
+	
+	
+	if mpx>self.map.limit_x then
+		self.map.limit_x=mpx+1
+	end 
+	
+	if mpy>self.map.limit_y then
+		self.map.limit_y=mpy+1
+	end 
+	
+	
+    self.map.limit_y=mpy>self.map.limit_y and mpy or self.map.limit_y
 	
 	self.map:add_block(mpx,mpy,self.cursor.frame)
 end
@@ -79,7 +96,51 @@ end
 function Level_Editor_Class:rem_block()
 	local xx,yy=self:get_mouse_pos()
 	local mpx,mpy=self.to_map(xx,yy)
-	self.map:rem_block(mpx,mpy)
+	
+	if not self.map:exist(mpx,mpy) then
+		return 
+	end
+	
+	
+	if mpx<0 or mpy<0 then
+		return 
+	end
+	
+	if mpx<self.map.limit_x then
+		local can_be_small=true
+		
+		
+		for i=0,self.map.limit_y do
+			if self.map:exist(self.map.limit_x,i) then
+				can_be_small=false
+				break
+			end
+		end 
+		
+		if can_be_small then
+			self.map:set_limit_x_by_defalt(self.map.limit_x-abs(self.map.limit_x-mpx))
+		end
+		
+		self.map:rem_block(mpx,mpy)
+	end
+	
+	if mpy<self.map.limit_y then
+		local can_be_small=true
+		
+		for i=0,self.map.limit_x do
+			if self.map:exist(i,self.map.limit_y) then
+				can_be_small=false
+				break
+			end
+		end 
+		
+		if can_be_small then 
+			self.map:set_limit_y_by_defalt(self.map.limit_y-abs(self.map.limit_y-mpy))
+		end
+		self.map:rem_block(mpx,mpy)
+	end 
+	
+	
 end
 
 
@@ -125,10 +186,16 @@ local function keyboard_mode(self,key)
 
 	if key=="right" then
 		self.cursor:next_frame()
-	end 
+		if self.cursor.frame==11 then
+			self.cursor:next_frame()	
+		end 
+	end
 
 	if key=="left" then
 		self.cursor:back_frame()
+		if self.cursor.frame==11 then
+			self.cursor:back_frame()	
+		end 
 	end
 
 end 
@@ -145,11 +212,11 @@ function Level_Editor_Class:press(key, scancode, isrepeat)
 	end 
 	
 	if key=="c" then
-		STATE_MANAGER:push_state(GAME)
+		self:load_level()
 	end
 	
 	if key=="p" then 
-		self:load_level()
+		STATE_MANAGER:push_state(GAME)
 	end 
 	
 end

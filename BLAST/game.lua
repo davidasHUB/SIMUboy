@@ -33,7 +33,8 @@ function Game_Class:init()
     --self.map:load_map("maps/map_1.png")
     --self.map:set_player_axis(self.player)
     --self.cam=CAMERA_CLASS()
-    --OBJ_SPACE:clear()
+	
+    OBJ_SPACE:clear()
     self.map:objects_load(self.player,OBJ_SPACE,self.cam)
 end 
 

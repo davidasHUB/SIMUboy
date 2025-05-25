@@ -1,7 +1,7 @@
 ---@class MAP
 MAP=Class{}
 
-local limit_in_blocks={424/16,240/16}
+local limit_in_blocks={26,15}
 
 -- CONSTANTS
 
@@ -37,6 +37,30 @@ function MAP:new()
 
 
 
+end
+
+function MAP:set_limit_x_by_defalt(_x)
+	
+	if _x<limit_in_blocks[1] then
+		self.limit_x=limit_in_blocks[1]
+		return
+	end
+	
+	
+	self.limit_x=_x
+end
+
+function MAP:set_limit_y_by_defalt(_y)
+	
+	if _y<limit_in_blocks[2] then
+		self.limit_y=limit_in_blocks[2]
+		return
+	end
+	
+	
+	self.limit_y=_y
+	
+	
 end
 
 function MAP:set_defalt_limit()
@@ -237,7 +261,16 @@ local function shadow_draw(_x,_y)
 end
 
 
-function MAP:render(_cam)
+local function draw_marker(_x,_y)
+    love.graphics.setColor(1,0,0,1)
+    love.graphics.rectangle("line",_x,_y,Global.block_size,Global.block_size)
+    love.graphics.setColor(1,1,1,1)
+end
+
+
+
+
+function MAP:render(_cam,flag)
     local be={x=0,y=0}
     local en={x=0,y=0}
 
@@ -248,12 +281,27 @@ function MAP:render(_cam)
     for i=be.x,en.x do 
         for ii=be.y,en.y do 
 			local bv=self.BLOCK_DATA[i.."/"..ii]
+			local _x,_y=_cam:in_world((i*Global.block_size),(ii*Global.block_size))
 			
             if bv then 
-                local _x,_y=_cam:in_world((i*Global.block_size),(ii*Global.block_size))
-                 self.block:set_frame(bv)
+                
+                
+				
+				
+				self.block:set_frame(bv)
+				
+				
 				self.block:draw(_x,_y,1)
+				
+				
+				
             end 
+			
+			if flag then
+				if  ii<=0 or i<=0  or i>=self.limit_x or ii>=self.limit_y then
+					draw_marker(_x,_y)
+				end 
+			end
         end 
     end 
 
