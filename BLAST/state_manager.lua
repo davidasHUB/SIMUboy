@@ -5,7 +5,7 @@ local STATE={}
 ]]--
 
 STATE.current_state=GAME
-STATE.image=love.graphics.newImage("images/Background.png")
+STATE.image=Display("Background")
 
 ---comment push a state in the main game draw and update 
 ---@param _state table
@@ -54,5 +54,8 @@ function STATE:mouse_press(_x,_y,_btn)
     self.current_state:mouse_press(_x,_y,_btn)    
 end
 
+function STATE:mouse_scroll(_x,_y)
+	self.current_state:mouse_scroll(_x,_y)
+end 
 
 return STATE

@@ -1,8 +1,8 @@
 TEXT={}
 
-TEXT.letter=IMAGES["txt"].image
+
 TEXT.letter_number={}
-TEXT.control_letter=Frame_picker(TEXT.letter)
+TEXT.control_letter=Frame_picker("font")
 
 function TEXT:init_txt()
     local array="abcdefghijklmnopqrstuvwxyz0123456789.{}:/,"
@@ -10,6 +10,7 @@ function TEXT:init_txt()
         self.letter_number[array:sub(i,i)]=i
     end
 end
+
 
 TEXT:init_txt()
 
@@ -24,3 +25,15 @@ function TEXT:draw(text,_x,_y)
     end
 
 end
+
+function TEXT:draw_in_world(text,_cam,_x,_y)
+	local text_box=Box(_x-4,_y-4,#text*16,16)
+	
+	
+	if _cam.camera_box:collide(text_box) then
+		local xx,yy=_cam:in_world(_x,_y)
+
+		TEXT:draw(text,xx-4,yy-4)
+	end
+end 
+

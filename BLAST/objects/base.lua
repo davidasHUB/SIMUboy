@@ -2,7 +2,7 @@
 Base=Class{}
 Base.animations=nil 
 
-Base.sheet=IMAGES["base_spr"].anim
+--Base.sheet=IMAGES["base_spr"].anim
 
 function Base:new(_x,_y)
     
@@ -41,8 +41,8 @@ function Base:new(_x,_y)
     self.colo=self.color
     
     ---@type Animation_machine
-    self.display=Animation_machine(self.sheet)
-    
+    self.display=Animation_machine("enemy")
+    self.display:play("walk")
 
 end
 
@@ -129,6 +129,6 @@ end
 function Base:draw_shadow(_cam)
     local _x,_y=_cam:in_world(self.x,self.y)
     love.graphics.setColor(0,0,0,1)
-        self.display:draw(_x+Global.shadow_offset,_y+Global.shadow_offset,self.flip)
+       -- self.display:draw(_x+Global.shadow_offset,_y+Global.shadow_offset,self.flip)
     love.graphics.setColor(1,1,1,1)
 end

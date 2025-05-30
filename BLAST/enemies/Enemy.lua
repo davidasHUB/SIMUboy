@@ -20,7 +20,7 @@ function Enemy:new(_x,_y)
     
     self.color={0.0,1.0,0.0}
     self.colo=self.color
-    self.display:play("based")
+   
 end
 
 ---update enemy

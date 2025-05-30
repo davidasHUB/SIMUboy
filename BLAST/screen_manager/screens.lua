@@ -34,10 +34,9 @@ function Screens.update_game(self,dt)
     self.Game.player:update(self.Game.input,self.Game.map,dt)
         
     self.Game.cam:follow(cords,dt)
+	self.Game.cam:update_camera_box()
 
-    local Camera_Box=Box(self.Game.cam.x,self.Game.cam.y,Global.screen.limit_x,Global.screen.limit_y)
-
-    OBJ_SPACE:update(Camera_Box,self.Game.map,dt,self.Game.player)
+    OBJ_SPACE:update(self.Game.cam.camera_box,self.Game.map,dt,self.Game.player)
     self.Game.cam:limit(self.Game.map)
     UI:update(dt)
 end 

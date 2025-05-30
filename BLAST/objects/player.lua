@@ -2,7 +2,7 @@
 PLAYER=Base:extend()
 
 
-PLAYER.sheet=IMAGES["player"].anim
+--PLAYER.sheet=IMAGES["player"].anim
 
 --- init PLAYERayer method 
 ---@param _x number
@@ -10,7 +10,7 @@ PLAYER.sheet=IMAGES["player"].anim
 function PLAYER:new(_x,_y)
     PLAYER.super.new(self,_x,_y)
     
-
+	
     self.type="player"
     self.w=16
     self.h=19
@@ -37,7 +37,7 @@ function PLAYER:new(_x,_y)
     self.color={1.0,0.0,0.0,1.0}
     self.colo=self.color
     
-    self.display:play("idle")
+    --self.display:play("idle")
     self.anim_spd=1
     
     self.air=0
@@ -46,7 +46,9 @@ function PLAYER:new(_x,_y)
     
     self.coyote_max=0.10
     self.buffer_max=0.2
-
+	self.display=Animation_machine("player")
+	self.display:play("idle")
+	
 end 
 
 
@@ -55,7 +57,7 @@ function PLAYER:reset_player()
     self.dx=0
     self.dy=0
     
-    self.display:play("idle")
+    --self.display:play("idle")
     self.jumped=false
     self.bounce=false 
     self.anim_spd=1
@@ -141,7 +143,7 @@ end
 
 
 function PLAYER:custom_draw(_x,_y)
-    --TEXT:draw("{ ".."x:"..flr(self.x)..",".."y:"..flr(self.y).." }",_x,_y-10)
+	--self.display:draw(_x,_y,self.flip)
 end
 
 

@@ -25,7 +25,7 @@ function MAP:new()
     self.limit_x=0
     self.limit_y=0
 
-    self.block=Frame_picker(IMAGES["map"].image)
+    self.block=Frame_picker("wall")
     self.block:set_frame(1)
 
 
@@ -38,6 +38,11 @@ function MAP:new()
 
 
 end
+
+function MAP:get_limit()
+	return self.limit_x,self.limit_y
+end
+
 
 function MAP:add_limit_x_by_defalt(_x)
 	
@@ -144,6 +149,15 @@ function MAP:set_player_axis(other)
     other.y=self.player.y
 end
 
+
+function MAP:set_player_cords(_x,_y)
+	self.player.x=_x
+	self.player.y=_y
+end
+
+
+
+
 ---return the position in tile/MAP space
 ---@param _x number
 ---@param _y number
@@ -196,12 +210,6 @@ local function pipe_enum(_data,_x,_y,_w,_h)
 	
 	return enum
 end 
-
-function MAP:set_player_cords(_x,_y)
-	self.player.x=_x
-	self.player.y=_y
-end
-
 
 
 

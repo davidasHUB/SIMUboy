@@ -1,6 +1,6 @@
 ---@class ITEM:Base
 ITEM=Base:extend()
-ITEM.sheet=IMAGES["itens"].image
+--ITEM.sheet=IMAGES["itens"].image
 OBJ_TYPES:add_obj("item",ITEM)
 
 function ITEM:new(_x,_y)

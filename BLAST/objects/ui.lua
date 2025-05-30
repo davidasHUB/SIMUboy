@@ -1,9 +1,8 @@
 
 UI={}
 
-UI.sheet=IMAGES["base_spr"].anim
-UI.anime=Animation_machine(UI.sheet)
-UI.anime:play("base")
+UI.anime=Animation_machine("heart")
+UI.anime:play("beat")
 
 
 
@@ -14,6 +13,5 @@ function UI:update(delta)
 end
 
 function UI:draw()
-    
     self.anime:draw(0,0,1)
 end

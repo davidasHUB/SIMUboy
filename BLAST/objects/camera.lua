@@ -4,10 +4,22 @@ CAMERA_CLASS=Class{}
 CAMERA_CLASS.x=0
 CAMERA_CLASS.y=0
 
+function CAMERA_CLASS:new()
+	self.x=0
+	self.y=0
+	
+	self.camera_box=Box(self.x,self.y,Global.screen.limit_x,Global.screen.limit_y)
+end 
+
 function CAMERA_CLASS:reset()
 	self.x=0
 	self.y=0
 end
+
+function CAMERA_CLASS:update_camera_box()
+	self.camera_box:update(self)
+end
+
 
 
 local function lerp(a, b, x, dt) return a + (b - a) * (1.0 - math.exp(-x * dt)) end

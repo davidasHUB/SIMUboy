@@ -15,12 +15,13 @@ function Level_Editor_Class:new()
 	self.cam=CAMERA_CLASS()
 	self.target_camera={x=Global.screen.real_center_x,y=Global.screen.real_center_y}
 	self.cam:set_pos(self.target_camera)
-	self.cursor=Frame_picker(IMAGES["map"].image)
+	self.cursor=Frame_picker("wall")
 
 	self.map=MAP()
 	self.map:set_defalt_limit()
 	
-	self.mode=STATE_ENUM.block_select
+	self.mode=STATE_ENUM.move_camera
+	self.pl={x=0,y=0}
 	
 end
 
@@ -31,21 +32,23 @@ end
 
 function Level_Editor_Class:init()
 	self.cursor:set_frame(1)
-	self.mode=STATE_ENUM.block_select
+	self.mode=STATE_ENUM.move_camera
 
 end
 
 function Level_Editor_Class:load_level()
 	GAME:give_map(self.map)
 	
-	self.map:set_player_cords(Global.screen.real_center_x,Global.screen.real_center_y)
+	self.map:set_player_cords(self.pl.x,self.pl.y)
 	
 	OBJ_SPACE:clear()
 	STATE_MANAGER:push_state(GAME)
 end 
 
-
-
+function Level_Editor_Class:set_pl(_x,_y)
+	self.pl.x=_x
+	self.pl.y=_y
+end 
 
 
 ---return the position in tile/MAP space
@@ -66,7 +69,12 @@ function Level_Editor_Class:draw()
 	local mx,my=Maid64.mouse.getPosition()
 	self:render_map()
 	
-	self.cursor:draw(mx,my,1)
+	if self.mode~=STATE_ENUM.set_player then
+		self.cursor:draw(mx,my,1)
+	else
+		TEXT:draw("x",mx,my)
+	end
+	
 	TEXT:draw(self.mode,0,0)
 	
 	
@@ -74,6 +82,8 @@ function Level_Editor_Class:draw()
 		TEXT:draw("{0/"..self.map.limit_x.."}",0,15)
 		TEXT:draw("{0/"..self.map.limit_y.."}",0,25)
 	end 
+	
+	TEXT:draw_in_world("x",self.cam,self.pl.x,self.pl.y)
 end
 
 
@@ -82,10 +92,15 @@ function Level_Editor_Class:add_block()
 
 	local mpx,mpy=self.to_map(xx,yy)
 	
-	if mpx<0 or mpy<0 then
+	if mpx<=0 or mpy<=0 then
 		return 
 	end
 	
+	local lx,ly=self.map:get_limit()
+	
+	if mpx>=lx or mpy>=ly then
+		return 
+	end
 
 	self.map:add_block(mpx,mpy,self.cursor.frame)
 end
@@ -100,7 +115,13 @@ function Level_Editor_Class:rem_block()
 	end
 	
 	
-	if mpx<0 or mpy<0 then
+	if mpx<=0 or mpy<=0 then
+		return 
+	end
+	
+	local lx,ly=self.map:get_limit()
+	
+	if mpx>=lx or mpy>=ly then
 		return 
 	end
 	
@@ -141,30 +162,22 @@ function Level_Editor_Class:create_file()
 	
 end
 
-local function keyboard_mode(self,key)
 
+local function back(self,key)
+	
 	
 	if key=="return" then 
 		self:change_mode(STATE_ENUM.move_camera)
 		return
-	end 
-
-	if key=="right" then
-		self.cursor:next_frame()
-	end
-
-	if key=="left" then
-		self.cursor:back_frame()
 	end
 	
 end 
-
 
 local function change_level_size(self,key)
 	
 	
 	if key=="return" then 
-		self:change_mode(STATE_ENUM.block_select)
+		self:change_mode(STATE_ENUM.move_camera)
 		return
 	end 
 
@@ -189,13 +202,16 @@ end
 
 
 
+
+
+
 function Level_Editor_Class:press(key, scancode, isrepeat)
 	
 
-	if self.mode==STATE_ENUM.block_select then
-		keyboard_mode(self,key)
-	elseif self.mode==STATE_ENUM.change_level_size then
+	if self.mode==STATE_ENUM.change_level_size then
 		change_level_size(self,key)
+	elseif self.mode==STATE_ENUM.player_pos then
+		back(self,key)
 	end 
 	
 	if key=="c" then
@@ -203,7 +219,7 @@ function Level_Editor_Class:press(key, scancode, isrepeat)
 	end
 	
 	if key=="p" then 
-		STATE_MANAGER:push_state(GAME)
+		self:change_mode(STATE_ENUM.player_pos)
 	end 
 	
 	if key=="r" then
@@ -222,14 +238,52 @@ end
 
 
 
+local function left_Click_action(self)
+	if self.mode~=STATE_ENUM.player_pos then
+		self:add_block()
+		return
+	end 
+	
+	
+	local xx,yy=self:get_mouse_pos()
+	self:set_pl(xx,yy)
+	
+end 
+
+
+local function Right_Click_action(self)
+	if self.mode~=STATE_ENUM.player_pos then
+		self:rem_block()
+		return 
+	end
+	
+	
+end 
+
+
 function Level_Editor_Class:mouse_press(_x,_y,_btn)
 	if _btn==1 then
-		self:add_block()
+		left_Click_action(self)
 	end
 
 	if _btn==2 then
-		self:rem_block()
+		Right_Click_action(self)
 	end 
 
 end
 
+function Level_Editor_Class:mouse_scroll(_x,_y)
+	
+	if _y>0 then 
+		if self.mode~=STATE_ENUM.player_pos then
+			self.cursor:next_frame()
+		end
+	end 
+	
+	if _y<0 then
+		if self.mode~=STATE_ENUM.player_pos then
+			self.cursor:back_frame()
+		end
+	end 
+	
+end 

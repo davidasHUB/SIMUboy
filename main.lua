@@ -26,3 +26,7 @@ end
 function love.mousepressed(_x, _y, _btn, _istouch)
    BLAST:mouse_press(_x,_y,_btn)
 end
+
+function love.wheelmoved(x, y)
+	BLAST:mouse_scroll(x,y)
+end 

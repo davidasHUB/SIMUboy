@@ -43,7 +43,7 @@ end
 local function background(img)
     love.graphics.setCanvas(maid64.canvas)
     love.graphics.clear()
-        love.graphics.draw(img,0,0)
+        img:draw(0,0,1)
     love.graphics.setCanvas()
     love.graphics.draw(maid64.canvas, maid64.x, maid64.y, 0, maid64.scaler)
 end
