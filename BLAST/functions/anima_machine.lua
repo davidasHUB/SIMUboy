@@ -60,8 +60,13 @@ function Animation_machine:new(_name)
 	self.off=self.animation_obj.off or {0,0}
     self.loop=true 
     self.playing=false
-	
+	self.last_frame=false
 end 
+
+function Animation_machine:get_animation_name()
+	return self.current_animation_name
+end 
+
 
 function Animation_machine:play(animation)
     
@@ -74,6 +79,7 @@ function Animation_machine:play(animation)
             self.current_animation_name=animation
             self.loop=anim.loop
             self.playing=true 
+			self.last_frame=false
         end 
     end
 	
@@ -108,6 +114,7 @@ function Animation_machine:update(delta)
     if self.playing then 
         self.timer=self.timer+(self.spd*delta)
         if flr(self.timer)>#self.current_animation then 
+			self.last_frame=true 
             if self.loop then  
                 self.timer=1
             else

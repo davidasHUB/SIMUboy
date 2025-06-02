@@ -32,6 +32,14 @@ return{
 				speed=5,
 				loop=false
 			},
+			
+			
+			["death"]={
+				frames={19,20,21,22,23,24,25,26,27,28,29,30},
+				speed=5,
+				loop=false
+			},
+			
 			["fall"]={
 				frames={18},
 				speed=5,

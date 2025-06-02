@@ -3,7 +3,6 @@ Level_Editor_Class=STATE_CLASS:extend()
 
 local STATE_ENUM={
 	block_select="{select}",
-	move_camera="move camera",
 	add_obj="{add obj}",
 	player_pos="set player",
 	change_level_size="change size"
@@ -20,7 +19,7 @@ function Level_Editor_Class:new()
 	self.map=MAP()
 	self.map:set_defalt_limit()
 	
-	self.mode=STATE_ENUM.move_camera
+	self.mode=STATE_ENUM.block_select
 	self.pl={x=0,y=0}
 	
 end
@@ -32,7 +31,7 @@ end
 
 function Level_Editor_Class:init()
 	self.cursor:set_frame(1)
-	self.mode=STATE_ENUM.move_camera
+	self.mode=STATE_ENUM.block_select
 
 end
 
@@ -84,7 +83,14 @@ function Level_Editor_Class:draw()
 	end 
 	
 	TEXT:draw_in_world("x",self.cam,self.pl.x,self.pl.y)
+	local xx,yy=self:get_mouse_pos()
+	local mpx,mpy=self.to_map(xx,yy)
+	
+	TEXT:draw("x:"..(mpx)..".y:"..(mpy),mx,my)
+	
 end
+
+
 
 
 function Level_Editor_Class:add_block()
@@ -92,7 +98,7 @@ function Level_Editor_Class:add_block()
 
 	local mpx,mpy=self.to_map(xx,yy)
 	
-	if mpx<=0 or mpy<=0 then
+	if mpx<-1 or mpy<0 then
 		return 
 	end
 	
@@ -115,7 +121,7 @@ function Level_Editor_Class:rem_block()
 	end
 	
 	
-	if mpx<=0 or mpy<=0 then
+	if mpx<-1 or mpy<0 then
 		return 
 	end
 	
@@ -130,8 +136,8 @@ end
 
 
 local function move_cam(self,dt)
-	local dir_x=bool_to_num(self.input:btn("right"))-bool_to_num(self.input:btn("left"))
-	local dir_y=bool_to_num(self.input:btn("down"))-bool_to_num(self.input:btn("up"))
+	local dir_x=bool_to_num(self.input:WASD("right"))-bool_to_num(self.input:WASD("left"))
+	local dir_y=bool_to_num(self.input:WASD("down"))-bool_to_num(self.input:WASD("up"))
 	
 	if dir_x>0 then 
 		self.target_camera.x=self.target_camera.x+100*dt
@@ -146,16 +152,13 @@ local function move_cam(self,dt)
 	end 
 	
 	self.cam:follow(self.target_camera,dt)
+	self.cam:update_camera_box()
 end 
 
 
 
 function Level_Editor_Class:update(dt)
-	
-	if self.mode==STATE_ENUM.move_camera then 
-		move_cam(self,dt)
-	end 
-	
+	move_cam(self,dt)
 end
 
 function Level_Editor_Class:create_file()
@@ -167,7 +170,7 @@ local function back(self,key)
 	
 	
 	if key=="return" then 
-		self:change_mode(STATE_ENUM.move_camera)
+		self:change_mode(STATE_ENUM.block_select)
 		return
 	end
 	
@@ -177,7 +180,8 @@ local function change_level_size(self,key)
 	
 	
 	if key=="return" then 
-		self:change_mode(STATE_ENUM.move_camera)
+		self:change_mode(STATE_ENUM.block_select)
+		love.keyboard.setKeyRepeat(false)
 		return
 	end 
 
@@ -224,6 +228,7 @@ function Level_Editor_Class:press(key, scancode, isrepeat)
 	
 	if key=="r" then
 		self:change_mode(STATE_ENUM.change_level_size)
+		love.keyboard.setKeyRepeat(true)
 	end
 	
 end

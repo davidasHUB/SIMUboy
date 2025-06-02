@@ -14,7 +14,7 @@ function PLAYER:new(_x,_y)
     self.type="player"
     self.w=16
     self.h=19
-
+	
 
     self.box=Box(self.x,self.y,self.w,self.h)
     
@@ -43,6 +43,7 @@ function PLAYER:new(_x,_y)
     self.air=0
     self.coyote=0.0
     self.buffer=0.0 
+	self.state="alive"
     
     self.coyote_max=0.10
     self.buffer_max=0.2
@@ -57,7 +58,8 @@ function PLAYER:reset_player()
     self.dx=0
     self.dy=0
     
-    --self.display:play("idle")
+	self.state="alive"
+    self.display:play("idle")
     self.jumped=false
     self.bounce=false 
     self.anim_spd=1
@@ -85,6 +87,17 @@ function PLAYER:animation_change()
 
 end 
 
+function PLAYER:can_reset()
+	return self.display.last_frame and self.display:get_animation_name()=="death"
+end 
+
+
+function PLAYER:die()
+	self.display:play("death")
+	self.state="death"
+end
+
+
 function PLAYER:fun(delta,input)
    
   
@@ -94,16 +107,26 @@ function PLAYER:fun(delta,input)
     local dir_x=bool_to_num(input:btn("right"))-bool_to_num(input:btn("left"))
 
     if dir_x<0 then 
-        self.flip=-1    
+        --self.flip=-1    
         self.dx=math.max(-self.max_spd,self.dx-self.currect_acc*delta)
     elseif dir_x>0 then 
-        self.flip=1
+        --self.flip=1
         self.dx=math.min(self.max_spd,self.dx+self.currect_acc*delta)
     elseif self.dx>0 then 
         self.dx=math.max(0,self.dx-self.currect_fric*delta)
     elseif self.dx<0 then 
         self.dx=math.min(0,self.dx+self.currect_fric*delta)
     end 
+	
+	if self.state=="alive" then 
+		if dir_x<0 then 
+			self.flip=-1    
+		elseif dir_x>0 then
+			self.flip=1
+		end 
+		
+	end 
+	
 
     if (self.buffer>0 and self.coyote>0) and not self.jumped then 
         self.dy=self.jump_force
@@ -160,9 +183,14 @@ function PLAYER:jumped_relesead()
 end
 
 function PLAYER:update(input,_map,delta)
-    self:fun(delta,input)
-    self:animation_change()
-    Engine.reset_sides(self)
-    self:physics(delta,_map)
-    self.display:update(delta)
+    
+	
+	if self.state=="alive" then 
+		Engine.reset_sides(self)
+		self:animation_change()
+		self:physics(delta,_map)
+	end 
+	self:fun(delta,input)		
+	
+	self.display:update(delta)
 end

@@ -12,6 +12,8 @@ function UI:update(delta)
     self.anime:update(delta)
 end
 
-function UI:draw()
-    self.anime:draw(0,0,1)
+function UI:draw(player)
+    if player.state=="alive" then
+		self.anime:draw(0,0,1)
+	end
 end

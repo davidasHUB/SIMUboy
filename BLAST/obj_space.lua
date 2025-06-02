@@ -7,6 +7,11 @@ OBJ_SPACE.objects={}
 ---@type table
 OBJ_SPACE.SPAWNERS={}
 
+---@type table
+OBJ_SPACE.PARTICLES={}
+
+
+
 ---@type table<Base>
 OBJ_SPACE.draw_objects={}
 
@@ -95,9 +100,11 @@ function OBJ_SPACE:update(camera_box,_map,delta,player)
         self:add_to_draw_obj(v,camera_box)
         local col=player:test_for_col(v.box)
         if col and v.type=="enemy" then   
-            if Behavior.in_air(player) then 
+            if Behavior.in_air(player) and player.state=="alive" then 
                 player:negate_jump_and_bounce()
                 v.dead=true
+			else
+				player:die()
             end
         elseif col and v.type=="item" then
             v.dead=true  

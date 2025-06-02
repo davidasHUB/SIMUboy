@@ -22,7 +22,7 @@ function Screens.draw_game(self)
     self.Game.map:render(self.Game.cam)
     self.Game.player:draw(self.Game.cam)
     OBJ_SPACE:draw(self.Game.cam)
-    UI:draw()     
+    UI:draw(self.Game.player)     
 end 
 
 ---normal game update
@@ -49,15 +49,27 @@ function Screens.draw_none(self)
 end
 
 
+local function reset_scene(self)
+	OBJ_SPACE:clear()
+    self.Game.map:objects_load(self.Game.player,OBJ_SPACE,self.Game.cam) 
+end 
+
+
+
 function Screens.press_game(self,key,_scancode,_isrepeat)
     
     if key=="z" then 
-        self.Game.player:jump()
+        if self.Game.player.state=="alive" then
+			self.Game.player:jump()
+		elseif self.Game.player.state=="death" then 
+			if self.Game.player:can_reset() then 
+				reset_scene(self)
+			end
+		end
     end
 
     if key=="r" then 
-        OBJ_SPACE:clear()
-        self.Game.map:objects_load(self.Game.player,OBJ_SPACE,self.Game.cam) 
+        reset_scene(self)
     end
 
     if key=="c" then 

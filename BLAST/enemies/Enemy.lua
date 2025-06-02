@@ -12,7 +12,7 @@ function Enemy:new(_x,_y)
     self.type="enemy"
     self.timer=0
     self.dead=false
-    self.dx=choose({-1,1})*100
+    self.dx=choose({-1,1})*20
     self.dy=Global.gravity
     
     ---@type Box
@@ -42,7 +42,7 @@ function Enemy:fun(delta,_map)
         if self.timer<0 then 
             self.timer=rnd(4,5)
             self.state="walk"
-            self.dx=choose({-50,50})
+            self.dx=choose({-20,20})
         end 
 
     elseif self.state=="walk" then

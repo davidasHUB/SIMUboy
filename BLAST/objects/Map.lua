@@ -266,9 +266,11 @@ local function shadow_draw(_x,_y)
 end
 
 
-local function draw_marker(_x,_y)
-    love.graphics.setColor(1,0,0,1)
+local function draw_marker(_x,_y,can)
+    love.graphics.setColor(can and {1,1,1,1} or {1,0,0,1})
+	
     love.graphics.rectangle("line",_x,_y,Global.block_size,Global.block_size)
+	love.graphics.line(_x,_y,_x+Global.block_size,_y+Global.block_size)
     love.graphics.setColor(1,1,1,1)
 end
 
@@ -304,7 +306,7 @@ function MAP:render(_cam,flag)
 			
 			if flag then
 				if  ii<=0 or i<=0  or i>=self.limit_x or ii>=self.limit_y then
-					draw_marker(_x,_y)
+					draw_marker(_x,_y,(ii==0 and i>-2 and i<self.limit_x) or (i<=0 and i>-2 and ii<self.limit_y and ii>0))
 				end 
 			end
         end 
