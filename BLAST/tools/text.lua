@@ -14,6 +14,15 @@ end
 
 TEXT:init_txt()
 
+
+function TEXT:draw_center(text,_x,_y)
+	local of_x=flr(#text/2)*16
+	
+	
+	self:draw(text,_x-of_x,_y)
+end 
+
+
 function TEXT:draw(text,_x,_y)
 
     for i=1,#text do

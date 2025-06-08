@@ -13,9 +13,9 @@ STATE_MANAGER=require("BLAST/state_manager")
 
 require("BLAST/state_class")
 
+PARTICLES=require("BLAST/particles") 
 OBJ_SPACE=require("BLAST/obj_space")
 OBJ_TYPES=require("BLAST/obj_manager")
-PARTICLES=require("BLAST/particles") 
 
 require("BLAST/objects")
 require("BLAST/enemies/Enemy")

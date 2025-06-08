@@ -41,8 +41,8 @@ function Base:new(_x,_y)
     self.colo=self.color
     
     ---@type Animation_machine
-    self.display=Animation_machine("enemy")
-    self.display:play("walk")
+    self.display=Animation_machine("heart")
+    self.display:play("beat")
 
 end
 
@@ -103,6 +103,11 @@ function Base:update(_map,delta)
     self:physics(delta,_map)
     self.display:update(delta)
 end 
+
+--- dead state
+function Base:die()
+end
+
 
 ---draw a custom draw to the given object
 ---@param _x number

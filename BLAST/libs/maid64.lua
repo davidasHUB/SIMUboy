@@ -26,14 +26,14 @@ function maid64.setup(x,y,overscan)
     maid64.shadow_canvas = love.graphics.newCanvas(maid64.sizeX, maid64.sizeY)
     maid64.shadow_canvas:setFilter("nearest")
 
-    maid64.BackColor={.5,.5,.5,1}
+    maid64.BackColor={0,0,0,1}
     -- run resize so the sceen is reset corectly
     maid64.resize(love.graphics.getDimensions())
 end
 
 ---
 
---- little modification to ensure the shadow redering works :) by davi dash
+--- little modification to ensure the shadow redering works :) by [davi-dash]
 function maid64.start_shadow()
     love.graphics.setCanvas(maid64.shadow_canvas)
     love.graphics.clear()  
@@ -69,6 +69,7 @@ end
 function maid64.start()
     love.graphics.setCanvas(maid64.canvas)
     love.graphics.clear()
+	
 end
 
 function maid64.finish()

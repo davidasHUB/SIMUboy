@@ -50,6 +50,7 @@ return{
 	
 	["heart"]={
 		name="base_spr",
+		
 		animations={
 			["beat"]={
 				frames={1,2,3,4,5},

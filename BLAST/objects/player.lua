@@ -2,7 +2,8 @@
 PLAYER=Base:extend()
 
 
---PLAYER.sheet=IMAGES["player"].anim
+
+
 
 --- init PLAYERayer method 
 ---@param _x number
@@ -49,7 +50,8 @@ function PLAYER:new(_x,_y)
     self.buffer_max=0.2
 	self.display=Animation_machine("player")
 	self.display:play("idle")
-	
+	self.score_timer=0
+    
 end 
 
 
@@ -57,6 +59,8 @@ function PLAYER:reset_player()
     
     self.dx=0
     self.dy=0
+	
+	self.score_timer=0
     
 	self.state="alive"
     self.display:play("idle")

@@ -56,6 +56,12 @@ function CAMERA_CLASS:limit(_map)
 	self.y=math.min(((_map.limit_y+1)*Global.block_size)-Global.screen.limit_y-(Global.block_size),self.y)
 end
 
+function CAMERA_CLASS:shake()
+	
+end 
+
+
+
 ---returns the position in camera space
 ---@param _x number
 ---@param _y number

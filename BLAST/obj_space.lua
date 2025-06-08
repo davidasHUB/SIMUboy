@@ -7,10 +7,6 @@ OBJ_SPACE.objects={}
 ---@type table
 OBJ_SPACE.SPAWNERS={}
 
----@type table
-OBJ_SPACE.PARTICLES={}
-
-
 
 ---@type table<Base>
 OBJ_SPACE.draw_objects={}
@@ -27,6 +23,9 @@ function OBJ_SPACE:add_object(_obj)
     add(self.objects,_obj)
     return _obj
 end
+
+
+
 
 
 ---add bullet to space 
@@ -65,7 +64,9 @@ function OBJ_SPACE:draw(_cam)
 
     for i=1,#self.draw_bullets do 
         self.draw_bullets[i]:draw(_cam)
-    end 
+    end
+	
+	
         
 end
 
@@ -86,6 +87,31 @@ function OBJ_SPACE:draw_shadows(_cam)
 end
 
 
+function OBJ_SPACE:update_particles()
+
+end
+
+
+function OBJ_SPACE:jump_if_alive(v,player)
+	if v.state=="dead" then
+		return 
+	end
+	
+	player:negate_jump_and_bounce()
+	v:die()
+	UI:show_score(player.x,player.y)
+	
+end
+
+
+function OBJ_SPACE:kill_player_if_alive(v,player)
+	if v.state=="dead" then
+		return 
+	end
+	
+	player:die()
+end
+
 
 ---@param camera_box Box
 ---@param _map MAP
@@ -93,6 +119,7 @@ end
 ---@param player PLAYER
 function OBJ_SPACE:update(camera_box,_map,delta,player)
     
+	
     self.draw_objects={}
     player.bounce=false
     for k,v in ipairs(self.objects) do 
@@ -100,12 +127,18 @@ function OBJ_SPACE:update(camera_box,_map,delta,player)
         self:add_to_draw_obj(v,camera_box)
         local col=player:test_for_col(v.box)
         if col and v.type=="enemy" then   
-            if Behavior.in_air(player) and player.state=="alive" then 
-                player:negate_jump_and_bounce()
-                v.dead=true
+            
+			
+			
+			if Behavior.in_air(player) and player.state=="alive" then 
+				self:jump_if_alive(v,player)
+				
 			else
-				player:die()
+				self:kill_player_if_alive(v,player)
             end
+			
+
+			
         elseif col and v.type=="item" then
             v.dead=true  
         end

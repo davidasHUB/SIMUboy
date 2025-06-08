@@ -22,7 +22,8 @@ function Screens.draw_game(self)
     self.Game.map:render(self.Game.cam)
     self.Game.player:draw(self.Game.cam)
     OBJ_SPACE:draw(self.Game.cam)
-    UI:draw(self.Game.player)     
+    UI:draw_lifes(self.Game.player)    
+	UI:draw_score(self.Game.cam)
 end 
 
 ---normal game update
@@ -51,6 +52,7 @@ end
 
 local function reset_scene(self)
 	OBJ_SPACE:clear()
+	UI:reset()
     self.Game.map:objects_load(self.Game.player,OBJ_SPACE,self.Game.cam) 
 end 
 

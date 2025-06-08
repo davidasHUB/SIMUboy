@@ -23,6 +23,16 @@ function Enemy:new(_x,_y)
    
 end
 
+function Enemy:die()
+	self.state="dead"
+	self.debug=true 
+	self.display:stop()
+	self.color={1.0,0.0,0.0}
+	self.dx=0
+	self.dy=0
+end 
+
+
 ---update enemy
 ---@param delta number
 ---@param _map MAP
@@ -35,6 +45,11 @@ function Enemy:fun(delta,_map)
         self.dy=math.min(500,self.dy+Global.gravity*delta)
     end 
     ]]--
+	
+	if self.state=="dead" then
+		return 
+	end
+	
     
     if self.state=="wait" then 
         self.timer=self.timer-delta
@@ -69,4 +84,3 @@ function Enemy:fun(delta,_map)
     end 
 
 end
-
