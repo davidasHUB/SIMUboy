@@ -10,7 +10,7 @@ function Game_Class:new()
     self.paralax=Para(10)
 	self.map=MAP()
 	self.cam=CAMERA_CLASS()
-	self.map:load_map("maps/map_1.png")
+	self.map:load_map_module("map_files/map1")
 	self.custom_map=false
 	
 	OBJ_SPACE:clear()

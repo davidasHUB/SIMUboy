@@ -5,6 +5,11 @@ local limit_in_blocks={26,15}
 
 -- CONSTANTS
 
+local vector_txt="{ x = %s, y = %s},"
+local enemy_txt='{ x = %s, y = %s, type="enemy"},'
+
+local block_txt="\t{ %s, %s, %s },"
+
 local tile_type={}
 local block_type={
     ["1/1/1"]="wall",
@@ -13,7 +18,6 @@ local block_type={
     ["0/0/1"]="item",
 	["1/1/0"]="pipe",
 }
-
 
 
 
@@ -54,6 +58,13 @@ function MAP:add_limit_x_by_defalt(_x)
 	
 	self.limit_x=self.limit_x+_x
 end
+
+function MAP:set_limit(_len)
+	self.limit_x=_len.x
+	self.limit_y=_len.y
+end 
+
+
 
 function MAP:add_limit_y_by_defalt(_y)
 	
@@ -213,12 +224,43 @@ end
 
 
 
+---load a the map from a module path
+---@param ModulePath string
+function MAP:load_map_module(lua_module)
+	local data=require(lua_module)
+	
+	self:set_player_cords(data.player.x,data.player.y)
+	self:set_limit(data.map_len)
+	
+	for i=1,#data.enemys do
+		local enemy=data.enemys[i]
+		table.insert(self.spawns,{ x = enemy.x, y = enemy.y,type=enemy.type})
+	end 
+	
+	for i=1,#data.block_data do
+		local block=data.block_data[i]
+		self:add_block(block[1],block[2],block[3])
+	end
+	
+end
+
+
+
+
+--[[
+
 ---load a the map from a image path
 ---@param image string
 function MAP:load_map(image)
     local imageData=love.image.newImageData(image)
     local width,height=imageData:getDimensions()
-   
+	
+	local _text="return{\n"
+	local _player="\tplayer="
+	local _map="\tblock_data={\n"
+	local _limit="\tmap_len="..string.format(vector_txt,width,height) 
+	local _enemy="\tenemys={\n"
+	
     self.spawns={}
 
     self.limit_x=width
@@ -235,11 +277,17 @@ function MAP:load_map(image)
 				
 				
                 if pixel=="wall" then 
+					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,1)
+					_map=_map.."\n"
+					
                     self:add_block(x-1,y-1)
-                elseif pixel=="player" then 
+                elseif pixel=="player" then
+					_player=_player..string.format(vector_txt,(x-1)*Global.block_size,(y-1)*Global.block_size)
                     self:set_player_cords((x-1)*Global.block_size,(y-1)*Global.block_size)
                 elseif pixel=="pipe" then 
 					local block_enum=pipe_enum(imageData,true_x,true_y,width,height)
+					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,block_enum)
+					_map=_map.."\n"
 						
 					self:add_block(x-1,y-1,block_enum)
 					
@@ -248,15 +296,98 @@ function MAP:load_map(image)
 
                     ---@type map_obj
                     local obj={x=(x-1)*Global.block_size,y=(y-1)*Global.block_size,type=pixel}
-                    
+                    _enemy=_enemy.."\t\t"..string.format(enemy_txt,obj.x,obj.y) 
+					_enemy=_enemy.."\n"
+					
                     table.insert(self.spawns,obj)
                 end
 
             end 
         end
     end
-
+	
+	_map=_map.."\t},"
+	_enemy=_enemy.."\t},"
+	
+	_text=_text.._player.."\n"
+	_text=_text.._enemy.."\n"
+	_text=_text.._limit.."\n"
+	_text=_text.._map.."\n"
+	_text=_text.."}"
+	
+	love.system.setClipboardText(_text)
+	
 end
+
+]]--
+
+
+function MAP:write_map(_map)
+   
+	local _text="return{\n"
+	local _player="\tplayer="
+	local _map="\tblock_data={\n"
+	local _limit="\tmap_len="..string.format(vector_txt,width,height) 
+	local _enemy="\tenemys={\n"
+	
+    self.spawns={}
+
+    self.limit_x=width
+    self.limit_y=height
+    
+    for y = 1, height do
+        for x = 1, width do
+			local true_x,true_y=x-1, y-1
+            local r, g, b = imageData:getPixel(true_x,true_y)
+            local pixel=block_type[r.."/"..g.."/"..b]
+            if pixel then
+				
+				
+				
+				
+                if pixel=="wall" then 
+					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,1)
+					_map=_map.."\n"
+					
+                    self:add_block(x-1,y-1)
+                elseif pixel=="player" then
+					_player=_player..string.format(vector_txt,(x-1)*Global.block_size,(y-1)*Global.block_size)
+                    self:set_player_cords((x-1)*Global.block_size,(y-1)*Global.block_size)
+                elseif pixel=="pipe" then 
+					local block_enum=pipe_enum(imageData,true_x,true_y,width,height)
+					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,block_enum)
+					_map=_map.."\n"
+						
+					self:add_block(x-1,y-1,block_enum)
+					
+					
+				elseif pixel~=nil then 
+
+                    ---@type map_obj
+                    local obj={x=(x-1)*Global.block_size,y=(y-1)*Global.block_size,type=pixel}
+                    _enemy=_enemy.."\t\t"..string.format(enemy_txt,obj.x,obj.y) 
+					_enemy=_enemy.."\n"
+					
+                    table.insert(self.spawns,obj)
+                end
+
+            end 
+        end
+    end
+	
+	_map=_map.."\t},"
+	_enemy=_enemy.."\t},"
+	
+	_text=_text.._player.."\n"
+	_text=_text.._enemy.."\n"
+	_text=_text.._limit.."\n"
+	_text=_text.._map.."\n"
+	_text=_text.."}"
+	
+	love.system.setClipboardText(_text)
+	
+end
+
 
 
 local function shadow_draw(_x,_y)
