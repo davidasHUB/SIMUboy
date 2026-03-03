@@ -119,6 +119,7 @@ end
 ---@param player PLAYER
 function OBJ_SPACE:update(camera_box,_map,delta,player)
     
+	local alive_list={}
 	
     self.draw_objects={}
     player.bounce=false
@@ -142,19 +143,25 @@ function OBJ_SPACE:update(camera_box,_map,delta,player)
         elseif col and v.type=="item" then
             v.dead=true  
         end
-        if v.dead then 
-            remove(self.objects,k)
+        if not v.dead then 
+            add(alive_list,v)
         end
-    end 
+    end
+
+	
+	self.objects=alive_list
+	alive_list={}
 
     self.draw_bullets={}
     for k,v in ipairs(self.bullets) do 
         v:update(_map,delta)
         self:add_to_draw_bullet(v,camera_box)
-        if v.dead then 
-            remove(self.bullets,k)
+        if not v.dead then 
+            add(alive_list,v)
         end
     end 
+
+	self.bullets=alive_list
 
 end
 
@@ -170,3 +177,4 @@ function OBJ_SPACE:clear()
 end
 
 return OBJ_SPACE
+
