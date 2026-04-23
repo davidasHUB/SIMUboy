@@ -2,8 +2,9 @@ io.stdout:setvbuf('no')
 require "BLAST"
 
 
-function love.load()
-	BLAST:init()
+---@param arg table<string>
+function love.load(arg)
+	BLAST:init(arg)
 end
 
 function love.draw()

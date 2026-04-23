@@ -60,8 +60,28 @@ end
 ---@class BLAST
 BLAST=STATE_CLASS:extend()
 
+---apply the args
+---@param arg table<string>
+local function verify_args(arg)
+    local get_sub_imagens=false
+    
+    for i=1,#arg do 
+        local str=arg[i]
+        if str=="sub_imagens" then 
+            get_sub_imagens=true 
+        end 
+    end
+    
+    
+end
+
 ---GETTING READY FOR ACTION !!!!
-function BLAST:init()
+---@param arg table<string>
+function BLAST:init(arg)
+    if #arg>0 then 
+        verify_args(arg)
+    end 
+
     setup()
     init_rng()
     STATE_MANAGER:push_state(GAME)

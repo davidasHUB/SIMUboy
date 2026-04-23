@@ -15,7 +15,9 @@ function ATLAS:sub_image_len(_name)
 	return #self.serial[_name]
 end 
 
-
+function ATLAS:extract()
+    
+end
 
 
 ---draw a quad

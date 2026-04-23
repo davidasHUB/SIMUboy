@@ -87,6 +87,20 @@ split=function(txt,sep,to_number)
 
 end 
 
+--- a luck calculator used for every luck interaction in 
+--- the game.
+--- inspired by mewgenics a game made by Edmund mcmiller and Tyler glaniel :) 
+---@param luck integer the amount of luck
+---@param chance number the chance of this event happend
+---@return number
+Luck=function(luck,chance)
+	local factor=1.0-chance
+	local base_chance=math.abs(luck-5)/10
+	local average=base_chance-math.floor(base_chance) 
+	local dice_rools=1+math.floor(base_chance)
+	return 1-((factor ^ dice_rools )*(1-average*chance))
+end
+
 ---pick a random value from the table provided
 ---@param list table
 ---@return any
