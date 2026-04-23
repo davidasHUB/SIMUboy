@@ -1,4 +1,4 @@
-RULE=class{}
+RULE=Class{}
 
 
 

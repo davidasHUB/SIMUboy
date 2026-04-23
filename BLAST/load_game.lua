@@ -10,7 +10,7 @@ function obj_load.give_input()
 end
 
 function obj_load.set_up()
-    setup()
+    --setup()
 end
 
 

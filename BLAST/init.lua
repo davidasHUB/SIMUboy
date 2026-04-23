@@ -87,7 +87,7 @@ function BLAST:press(key, scancode, isrepeat)
 end
 
 function BLAST:un_press(key, scancode)
-    STATE_MANAGER:un_press(key, scancode, isrepeat)
+    STATE_MANAGER:un_press(key, scancode)
 end
 
 function BLAST:mouse_press(_x,_y,_btn)

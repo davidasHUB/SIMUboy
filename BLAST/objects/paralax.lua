@@ -8,9 +8,12 @@ function Para:new(_num)
     end 
 end 
 
+---comment
+---@param _cam {x:integer,y:integer}
 function Para:draw(_cam)
     
     for i=1,#self.boxes do 
+        local _x,_y=_cam.x,_cam.y
         local react=Box(_x,_y,0,0)
         Box.render(react,"line",{1.0,1.0,1.0})
     end 

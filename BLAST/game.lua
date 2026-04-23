@@ -1,6 +1,7 @@
 
 local Screens= require "BLAST/screen_manager/screens"
 
+---@class Game_Class
 Game_Class=STATE_CLASS:extend()
 
 

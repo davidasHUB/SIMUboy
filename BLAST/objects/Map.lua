@@ -127,9 +127,6 @@ function MAP:clear()
 end
 
 
----@param _player PLAYER
----@param _space OBJ_SPACE
----@param _camera CAMERA
 function MAP:objects_load(_player,_space,_camera)
     local camera_Box=Box(_camera.x,_camera.y,Global.screen.limit_x,Global.screen.limit_y)
 
@@ -225,7 +222,7 @@ end
 
 
 ---load a the map from a module path
----@param ModulePath string
+---@param lua_module string
 function MAP:load_map_module(lua_module)
 	local data=require(lua_module)
 	
@@ -322,71 +319,72 @@ end
 ]]--
 
 
-function MAP:write_map(_map)
+-- function MAP:write_map(_map)
    
-	local _text="return{\n"
-	local _player="\tplayer="
-	local _map="\tblock_data={\n"
-	local _limit="\tmap_len="..string.format(vector_txt,width,height) 
-	local _enemy="\tenemys={\n"
-	
-    self.spawns={}
 
-    self.limit_x=width
-    self.limit_y=height
+-- 	local _text="return{\n"
+-- 	local _player="\tplayer="
+-- 	local _map="\tblock_data={\n"
+-- 	local _limit="\tmap_len="..string.format(vector_txt,width,height) 
+-- 	local _enemy="\tenemys={\n"
+	
+--     self.spawns={}
+
+--     self.limit_x=width
+--     self.limit_y=height
     
-    for y = 1, height do
-        for x = 1, width do
-			local true_x,true_y=x-1, y-1
-            local r, g, b = imageData:getPixel(true_x,true_y)
-            local pixel=block_type[r.."/"..g.."/"..b]
-            if pixel then
+--     for y = 1, height do
+--         for x = 1, width do
+-- 			local true_x,true_y=x-1, y-1
+--             local r, g, b = imageData:getPixel(true_x,true_y)
+--             local pixel=block_type[r.."/"..g.."/"..b]
+--             if pixel then
 				
 				
 				
 				
-                if pixel=="wall" then 
-					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,1)
-					_map=_map.."\n"
+--                 if pixel=="wall" then 
+-- 					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,1)
+-- 					_map=_map.."\n"
 					
-                    self:add_block(x-1,y-1)
-                elseif pixel=="player" then
-					_player=_player..string.format(vector_txt,(x-1)*Global.block_size,(y-1)*Global.block_size)
-                    self:set_player_cords((x-1)*Global.block_size,(y-1)*Global.block_size)
-                elseif pixel=="pipe" then 
-					local block_enum=pipe_enum(imageData,true_x,true_y,width,height)
-					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,block_enum)
-					_map=_map.."\n"
+--                     self:add_block(x-1,y-1)
+--                 elseif pixel=="player" then
+-- 					_player=_player..string.format(vector_txt,(x-1)*Global.block_size,(y-1)*Global.block_size)
+--                     self:set_player_cords((x-1)*Global.block_size,(y-1)*Global.block_size)
+--                 elseif pixel=="pipe" then 
+-- 					local block_enum=pipe_enum(imageData,true_x,true_y,width,height)
+-- 					_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,block_enum)
+-- 					_map=_map.."\n"
 						
-					self:add_block(x-1,y-1,block_enum)
+-- 					self:add_block(x-1,y-1,block_enum)
 					
 					
-				elseif pixel~=nil then 
+-- 				elseif pixel~=nil then 
 
-                    ---@type map_obj
-                    local obj={x=(x-1)*Global.block_size,y=(y-1)*Global.block_size,type=pixel}
-                    _enemy=_enemy.."\t\t"..string.format(enemy_txt,obj.x,obj.y) 
-					_enemy=_enemy.."\n"
+--                     ---@type map_obj
+--                     local obj={x=(x-1)*Global.block_size,y=(y-1)*Global.block_size,type=pixel}
+--                     _enemy=_enemy.."\t\t"..string.format(enemy_txt,obj.x,obj.y) 
+-- 					_enemy=_enemy.."\n"
 					
-                    table.insert(self.spawns,obj)
-                end
+--                     table.insert(self.spawns,obj)
+--                 end
 
-            end 
-        end
-    end
+--             end 
+--         end
+--     end
 	
-	_map=_map.."\t},"
-	_enemy=_enemy.."\t},"
+-- 	_map=_map.."\t},"
+-- 	_enemy=_enemy.."\t},"
 	
-	_text=_text.._player.."\n"
-	_text=_text.._enemy.."\n"
-	_text=_text.._limit.."\n"
-	_text=_text.._map.."\n"
-	_text=_text.."}"
+-- 	_text=_text.._player.."\n"
+-- 	_text=_text.._enemy.."\n"
+-- 	_text=_text.._limit.."\n"
+-- 	_text=_text.._map.."\n"
+-- 	_text=_text.."}"
 	
-	love.system.setClipboardText(_text)
+-- 	love.system.setClipboardText(_text)
 	
-end
+-- end
 
 
 

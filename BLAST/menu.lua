@@ -15,13 +15,13 @@ function Menu_Class:update(dt)
 end
 
 --- @param dt number
-function Menu_Class:draw()
+function Menu_Class:draw(dt)
 	
 end
 
 --- @param key string
 --- @param scancode integer
---- @param isrepeat bool
+--- @param isrepeat boolean
 function Menu_Class:press(key, scancode, isrepeat)
 	
 end

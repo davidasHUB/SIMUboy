@@ -16,8 +16,7 @@ function ITEM:new(_x,_y)
         
     end
 
-    ---@type Frame_picker
-    self.display=Frame_picker(self.sheet)
+    self.display=Frame_picker("wall")
     self.display:set_frame(rnd(1,5))
 end
 

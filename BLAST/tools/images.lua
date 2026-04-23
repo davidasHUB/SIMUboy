@@ -7,8 +7,7 @@ function ATLAS:start(image)
 	self.serial=require("serial")
     self.image=Maid64.newImage(image)
 	self.quad=love.graphics.newQuad(0,0,32,32,self.image)
-	
-    return sub_images
+
 end
 
 

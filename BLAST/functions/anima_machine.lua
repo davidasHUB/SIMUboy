@@ -13,6 +13,8 @@ end
 
 Frame_picker=Class{}
 
+--- make a new frame_picker instance 
+---@param _name string
 function Frame_picker:new(_name)
 	self.name=_name
     self.frame=1
@@ -47,7 +49,7 @@ end
 Animation_machine=Class{}
 
 ---new animation machine obj
----@param _animations Animation_data
+---@param _name string
 function Animation_machine:new(_name)
 
 	self.name=_name

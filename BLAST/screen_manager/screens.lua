@@ -97,7 +97,7 @@ function Screens.update_none(self,dt)
    
 end 
 ---init state game mannager
----@param _game GAME
+---@param _game Game_Class
 function Screens:init(_game)
     self.Game=_game
     
