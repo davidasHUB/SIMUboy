@@ -1,3 +1,5 @@
+
+---@class RNG_CALL resposible for making rng calls in the Game
 local RNG_CALL={}
 
 RNG_CALL.itens=love.math.newRandomGenerator()
