@@ -54,6 +54,11 @@ function STATE:mouse_press(_x,_y,_btn)
     self.current_state:mouse_press(_x,_y,_btn)    
 end
 
+
+function STATE:mouse_unpress(_x,_y,_btn)
+    self.current_state:mouse_unpress(_x,_y,_btn)    
+end
+
 function STATE:mouse_scroll(_x,_y)
 	self.current_state:mouse_scroll(_x,_y)
 end 

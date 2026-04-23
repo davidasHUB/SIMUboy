@@ -277,6 +277,17 @@ function Level_Editor_Class:mouse_press(_x,_y,_btn)
 
 end
 
+function Level_Editor_Class:mouse_unpress(_x,_y,_btn)
+	if _btn==1 then
+		--left_Click_action(self)
+		print("mouse_unpressed")
+	end
+
+
+end
+
+
+
 function Level_Editor_Class:mouse_scroll(_x,_y)
 	
 	if _y>0 then 

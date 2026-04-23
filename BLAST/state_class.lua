@@ -48,6 +48,15 @@ function  STATE_CLASS:mouse_press(_x, _y, _btn)
 end
 
 
+
+--- @param _x number
+--- @param _y number
+--- @param _btn integer
+function  STATE_CLASS:mouse_unpress(_x, _y, _btn)
+
+end
+
+
 --- @param _x number
 --- @param _y number
 function STATE_CLASS:mouse_scroll(_x,_y)

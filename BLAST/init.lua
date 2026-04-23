@@ -94,6 +94,10 @@ function BLAST:mouse_press(_x,_y,_btn)
     STATE_MANAGER:mouse_press(_x,_y,_btn)
 end
 
+function BLAST:mouse_unpress(_x,_y,_btn)
+    STATE_MANAGER:mouse_unpress(_x,_y,_btn)
+end
+
 
 function BLAST:mouse_scroll(_x,_y)
     STATE_MANAGER:mouse_scroll(_x,_y)
