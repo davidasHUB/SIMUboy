@@ -1,3 +1,4 @@
+---@diagnostic disable: param-type-mismatch, deprecated
 
 --[[
 Copyright 2020 megagrump@pm.me
