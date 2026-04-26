@@ -1,5 +1,7 @@
 ---@diagnostic disable: lowercase-global
 
+---@alias vector2 {x:integer,y:integer}
+
 Global={}
 Global.block_size=16
 Global.gravity=750

@@ -4,6 +4,8 @@ MAP=Class{}
 local limit_in_blocks={26,15}
 
 -- CONSTANTS
+---@alias obj_type {x:integer,y:integer,type:string}
+---@alias module_map {player:vector2,enemys:table<obj_type>,map_len:vector2,block_data:integer[][]}
 
 local vector_txt="{ x = %s, y = %s},"
 local enemy_txt='{ x = %s, y = %s, type="enemy"},'
@@ -38,8 +40,6 @@ function MAP:new()
     ---@type map_obj[]
     self.spawns={}
     self.BLOCK_DATA={}
-
-
 
 end
 
@@ -232,6 +232,7 @@ end
 ---load a the map from a module path
 ---@param lua_module string
 function MAP:load_map_module(lua_module)
+    ---@type module_map
 	local data=require(lua_module)
 	
 	self:set_player_cords(data.player.x,data.player.y)
@@ -247,6 +248,32 @@ function MAP:load_map_module(lua_module)
 		self:add_block(block[1],block[2],block[3])
 	end
 	
+end
+---load a map from A lua module
+---@param lua_module string
+function MAP:load_a_map_module(lua_module)
+    local data=require(lua_module)
+	
+	self:set_player_cords(data.player.x,data.player.y)
+	self:set_limit(data.map_len)
+	
+	for i=1,#data.enemys do
+		local enemy=data.enemys[i]
+		table.insert(self.spawns,{ x = enemy.x, y = enemy.y,type=enemy.type})
+	end 
+	
+    local w,h=self.limit_x,self.limit_y
+	
+    for x=1,w do
+        for y=1,h do
+            local block=data.block_data[x][y]
+            if block ~= 0 then
+                self:add_block(x-1,y,block) 
+            end
+
+        end
+    end
+    
 end
 
 
@@ -337,23 +364,38 @@ function MAP:write_map()
 	local _limit="\tmap_len="..string.format(vector_txt,self.limit_x,self.limit_y) 
 	local _enemy="\tenemys={\n"
 	
-    self.spawns={}
+    -- for x = 1, self.limit_x do
+    --     for y = 1, self.limit_y do
+    --         local value=self:exist(x,y)
+    --         if value ~= nil then 
+    --             _map=_map.."\t\t"..string.format(block_txt,x-1,y-1,value)
+	--             _map=_map.."\n"
+    --         end
+    --     end
+    -- end
 
-    for x = 1, self.limit_x do
+    for x = 1, self.limit_x do 
+        local _line_table="\t\t{"
         for y = 1, self.limit_y do
+            
             local value=self:exist(x,y)
-            if value ~= nil then 
-                _map=_map.."\t\t"..string.format(block_txt,x-1,y-1,value)
-	            _map=_map.."\n"
+            _line_table=_line_table..(value==nil and 0 or value)
+            if y ~= self.limit_y then
+                _line_table=_line_table..","
             end
         end
-    end
+        _line_table=_line_table.."},\n"
+        _map=_map.._line_table
+    end 
 
     
-
-    --_map=_map.."\t\t"..string.format(block_txt,x-1,y-1,1)
-	--_map=_map.."\n"
-					
+    for i=1,#self.spawns do 
+        local v=self.spawns[i]
+        local _type,_x,_y=v.type,v.x,v.y
+        _enemy=_enemy.."\t\t"..string.format(enemy_txt,_x,_y,_type).."\n"
+    end 
+    
+    _player=_player..string.format(vector_txt,self.player.x,self.player.y)
 	
 	_map=_map.."\t},"
 	_enemy=_enemy.."\t},"

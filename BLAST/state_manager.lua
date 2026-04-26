@@ -5,6 +5,7 @@ local STATE={}
 ]]--
 
 STATE.current_state=GAME
+STATE.Console=require("BLAST.tools.console")
 STATE.image=Display("Background")
 
 ---comment push a state in the main game draw and update 

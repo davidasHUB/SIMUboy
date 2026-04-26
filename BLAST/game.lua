@@ -9,9 +9,16 @@ function Game_Class:new()
      ---@class PLAYER
     self.player=PLAYER(0,0)
     self.paralax=Para(10)
+
+    ---@type MAP
 	self.map=MAP()
+
 	self.cam=CAMERA_CLASS()
-	self.map:load_map_module("map_files/map1")
+	self.map:load_a_map_module("map_files/main_map")
+    --local f=FILE_WRITER:open("map_file/main_map.lua")
+    --f:write(self.map:write_map())
+    --f:close()
+    
 	self.custom_map=false
 	
 	OBJ_SPACE:clear()
