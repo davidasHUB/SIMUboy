@@ -3,13 +3,13 @@
 --#region requires
 
 
-require("BLAST/libs/tick")
-require("BLAST/Global")
-require("BLAST/functions")
-require("BLAST/tools")
-
-LOADER=require("BLAST/load_game")
-STATE_MANAGER=require("BLAST/state_manager")
+require("BLAST.libs.tick")
+require("BLAST.Global")
+require("BLAST.functions")
+require("BLAST.tools")
+FILE_WRITER=require("BLAST.tools.file_writer")
+LOADER=require("BLAST.load_game")
+STATE_MANAGER=require("BLAST.state_manager")
 
 require("BLAST/state_class")
 
@@ -40,6 +40,7 @@ local function to_full_screen()
     full=not full 
     Maid64.resize(screens_sizes[full][1],screens_sizes[full][2])
     love.window.setFullscreen(full)    
+    FILE_WRITER:set_directory("map_files")
 end
 
 local function init_rng(_seed)

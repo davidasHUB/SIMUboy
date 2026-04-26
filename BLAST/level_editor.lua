@@ -162,7 +162,7 @@ function Level_Editor_Class:update(dt)
 end
 
 function Level_Editor_Class:create_file()
-	
+	local file_writer=FILE_WRITER.file
 end
 
 
