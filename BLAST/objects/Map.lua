@@ -165,7 +165,9 @@ function MAP:set_player_axis(other)
     other.y=self.player.y
 end
 
-
+---set player cords
+---@param _x number
+---@param _y number
 function MAP:set_player_cords(_x,_y)
 	self.player.x=_x
 	self.player.y=_y
@@ -353,26 +355,15 @@ end
 
 ]]--
 
----return map data on raw text
----@return string
+
 function MAP:write_map()
    
-
 	local _text="return{\n"
 	local _player="\tplayer="
 	local _map="\tblock_data={\n"
 	local _limit="\tmap_len="..string.format(vector_txt,self.limit_x,self.limit_y) 
 	local _enemy="\tenemys={\n"
 	
-    -- for x = 1, self.limit_x do
-    --     for y = 1, self.limit_y do
-    --         local value=self:exist(x,y)
-    --         if value ~= nil then 
-    --             _map=_map.."\t\t"..string.format(block_txt,x-1,y-1,value)
-	--             _map=_map.."\n"
-    --         end
-    --     end
-    -- end
 
     for x = 1, self.limit_x do 
         local _line_table="\t\t{"
@@ -393,7 +384,9 @@ function MAP:write_map()
         local v=self.spawns[i]
         local _type,_x,_y=v.type,v.x,v.y
         _enemy=_enemy.."\t\t"..string.format(enemy_txt,_x,_y,_type).."\n"
-    end 
+    end
+
+    
     
     _player=_player..string.format(vector_txt,self.player.x,self.player.y)
 	

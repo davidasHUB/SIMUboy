@@ -1,3 +1,4 @@
+---@class Level_Editor_Class:STATE_CLASS
 Level_Editor_Class=STATE_CLASS:extend()
 
 
@@ -8,23 +9,20 @@ local STATE_ENUM={
 	change_level_size="change size"
 }
 
-
-
 function Level_Editor_Class:new()
 	self.cam=CAMERA_CLASS()
 	self.target_camera={x=Global.screen.real_center_x,y=Global.screen.real_center_y}
 	self.cam:set_pos(self.target_camera)
 	self.cursor=Frame_picker("wall")
-
-	self.map_name=""
+	
+	---@type MAP
 	self.map=MAP()
+
 	self.map:set_defalt_limit()
 	
 	self.mode=STATE_ENUM.block_select
 	self.pl={x=0,y=0}
-	
 end
-
 
 function Level_Editor_Class:change_mode(_mode)
 	self.mode=_mode

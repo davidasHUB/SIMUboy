@@ -34,4 +34,5 @@ end
 
 function love.wheelmoved(x, y)
 	BLAST:mouse_scroll(x,y)
-end 
+end
+

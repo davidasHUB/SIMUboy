@@ -1,7 +1,7 @@
 
 local Screens= require "BLAST/screen_manager/screens"
 
----@class Game_Class
+---@class Game_Class:STATE_CLASS
 Game_Class=STATE_CLASS:extend()
 
 
@@ -15,9 +15,6 @@ function Game_Class:new()
 
 	self.cam=CAMERA_CLASS()
 	self.map:load_a_map_module("map_files/main_map")
-    --local f=FILE_WRITER:open("map_file/main_map.lua")
-    --f:write(self.map:write_map())
-    --f:close()
     
 	self.custom_map=false
 	

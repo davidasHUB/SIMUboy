@@ -1,4 +1,4 @@
-
+---@class STATE_CLASS:Object
 STATE_CLASS=Class{}
 
 STATE_CLASS.input=INPUT

@@ -9,7 +9,7 @@ STATE.Console=require("BLAST.tools.console")
 STATE.image=Display("Background")
 
 ---comment push a state in the main game draw and update 
----@param _state table
+---@param _state STATE_CLASS
 function STATE:push_state(_state)
     self.current_state=_state
     self.current_state:init()

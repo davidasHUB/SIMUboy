@@ -6,8 +6,9 @@ Global={}
 Global.block_size=16
 Global.gravity=750
 Global.seed=0
---424/y=240
+Global.console=true 
 
+--424/y=240
 --320/240 
 --256x224
 Global.screen={
