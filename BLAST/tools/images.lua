@@ -5,7 +5,7 @@ ATLAS={}
 function ATLAS:start(image)
 	self.anim={}
 	self.serial=require("serial")
-    self.image=Maid64.newImage(image)
+    self.image=load_img(image)
 	self.quad=love.graphics.newQuad(0,0,32,32,self.image)
 
 end

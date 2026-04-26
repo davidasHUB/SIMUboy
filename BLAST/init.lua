@@ -33,14 +33,17 @@ EDITOR=Level_Editor_Class()
 --#endregion
 
 local full=false
-local screens_sizes={[true]={1920,1080},[false]={1272,720}}
+
+--local screens_sizes={[true]={1920,1080},[false]={1272,720}}
 
 
 local function to_full_screen()
     full=not full 
-    Maid64.resize(screens_sizes[full][1],screens_sizes[full][2])
-    love.window.setFullscreen(full)    
-    FILE_WRITER:set_directory("map_files")
+    Maid64:switchFullscreen()
+    --love.window.setFullscreen(full,"desktop")
+    local window_w, window_h = love.graphics.getDimensions()
+    --print(Global.screen.x,Global.screen.y)
+    --Maid64.resize(Global.screen.x*3, Global.screen.y*3)
 end
 
 local function init_rng(_seed)
@@ -53,7 +56,15 @@ end
 local function setup()
     love.graphics.setLineWidth(1)
     love.graphics.setLineStyle("rough")
-    Maid64.setup(Global.screen.limit_x,Global.screen.limit_y)
+    love.graphics.setDefaultFilter("nearest", "nearest")
+    Maid64:setupScreen(Global.screen.limit_x,Global.screen.limit_y,Global.screen.limit_x*2,Global.screen.limit_y*2,{
+        fullscreen=false,
+        resizable = false,
+        pixelperfect = true
+    })
+    Maid64:setBorderColor({255,0,0})
+    FILE_WRITER:set_directory("map_files")
+    --love.window.setFullscreen(true,"desktop")
 end
 
 ---the most powefull game engine made by man kind

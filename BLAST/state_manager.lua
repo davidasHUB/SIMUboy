@@ -6,6 +6,7 @@ local STATE={}
 
 STATE.current_state=GAME
 STATE.Console=require("BLAST.tools.console")
+---@type Display
 STATE.image=Display("Background")
 
 ---comment push a state in the main game draw and update 
@@ -31,19 +32,24 @@ function STATE:cls()
     
 end
 
+function STATE:type()
+    
+end
 
 
 function STATE:draw()
-    Maid64.start_shadow()
-        self.current_state:draw_shadow()
-    Maid64.finish_shadow(self.image)
+    --Maid64.start_shadow()
+        --self.current_state:draw_shadow()
+    --Maid64.finish_shadow(self.image)
 
-    Maid64.start()
+    Maid64:apply("start")
         self.current_state:draw()
-    Maid64.finish()
+    Maid64:apply("end")
+    
 end
 
 function STATE:press(_key,_scancode,_isrepeat)
+
     self.current_state:press(_key,_scancode,_isrepeat)
 end
 

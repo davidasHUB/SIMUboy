@@ -6,14 +6,13 @@ Global={}
 Global.block_size=16
 Global.gravity=750
 Global.seed=0
-Global.console=true 
-
 --424/y=240
+Global.console=true
 --320/240 
 --256x224
 Global.screen={
-	x=424*3,
-	y=240*3,
+	x=424,
+	y=240,
 	limit_x=424,
 	limit_y=240,
 	real_center_x=424/2,
@@ -111,7 +110,14 @@ choose=function(list)
 	return list[rnd(1,#list)]
 end
 
-Maid64=require "BLAST/libs/maid64" 
+
+function load_img(source)
+    local image = love.graphics.newImage(source)
+    image:setFilter("nearest")
+    return image
+end
+
+Maid64=require "BLAST.libs.push" 
 local class=require "BLAST/libs/classic"
 
 --- @param table table

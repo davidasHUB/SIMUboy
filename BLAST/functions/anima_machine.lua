@@ -1,16 +1,23 @@
 
 
-
+---@class Display
 Display=Class{}
-
+--- new display
+---@param _name string
 function Display:new(_name)
 	self.name=_name
 end
 
+---draw a static image
+---@param _x number
+---@param _y number
+---@param flip integer
 function Display:draw(_x,_y,flip)
 	ATLAS:draw_quad(self.name,_x,_y,flip)
 end
 
+
+---@class Frame_picker
 Frame_picker=Class{}
 
 --- make a new frame_picker instance 
