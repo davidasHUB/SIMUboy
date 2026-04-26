@@ -16,6 +16,7 @@ function Level_Editor_Class:new()
 	self.cam:set_pos(self.target_camera)
 	self.cursor=Frame_picker("wall")
 
+	self.map_name=""
 	self.map=MAP()
 	self.map:set_defalt_limit()
 	
@@ -161,9 +162,10 @@ function Level_Editor_Class:update(dt)
 	move_cam(self,dt)
 end
 
-function Level_Editor_Class:create_file()
-	local file_writer=FILE_WRITER.file
-end
+-- function Level_Editor_Class:create_file()
+-- 	local file_writer=FILE_WRITER:open(self.map_name)
+-- 	file_writer.write()
+-- end
 
 
 local function back(self,key)
@@ -209,7 +211,7 @@ end
 
 
 
-function Level_Editor_Class:press(key, scancode, isrepeat)
+function Level_Editor_Class:press(key, _scancode, _isrepeat)
 	
 
 	if self.mode==STATE_ENUM.change_level_size then

@@ -57,7 +57,7 @@ end
 ---@param txt string
 ---@param sep string
 ---@param to_number boolean
----@return table
+---@return table<string|number>
 split=function(txt,sep,to_number)
 	local tab={}
 	local add=""
