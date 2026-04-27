@@ -53,5 +53,5 @@ function ATLAS:draw_quad_frame(name,frame,_x,_y,flip)
     love.graphics.draw(self.image,self.quad,_x,_y,0,flip,1,(anim.w*fac),0)
 end
 
-ATLAS:start("images/atlas.png")
+ATLAS:start("external/atlas.png")
 

@@ -43,7 +43,9 @@ function STATE:draw()
     --Maid64.finish_shadow(self.image)
 
     Maid64:apply("start")
+        self.image:draw(0,0,1)
         self.current_state:draw()
+        TEXT:print("sans",0,0)
     Maid64:apply("end")
     
 end
