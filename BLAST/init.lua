@@ -62,7 +62,7 @@ local function setup()
         resizable = false,
         pixelperfect = true
     })
-    Maid64:setBorderColor({255,0,0})
+    Maid64:setBorderColor({0,0,0})
     FILE_WRITER:set_directory("map_files")
     --love.window.setFullscreen(true,"desktop")
 end

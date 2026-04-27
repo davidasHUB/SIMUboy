@@ -6,8 +6,6 @@ function love.load(arg)
 	BLAST:init(arg)
 end
 
-
-
 function love.draw()
 	BLAST:draw()
 end

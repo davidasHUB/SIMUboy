@@ -1,6 +1,9 @@
 local CONSOLE={}
+CONSOLE.text=""
+CONSOLE.blink=0
+CONSOLE.index=1
+CONSOLE.stack={}
 CONSOLE.functions={
-    
     ---save map file from level editor
     ---@param _arg string
     ["save"]=function(_arg)
@@ -18,13 +21,20 @@ CONSOLE.functions={
     end
 }
 
+
+function CONSOLE:blink(dt)
+    self.blink=self.blink+dt
+    if self.blink> 0.53 then
+        self.blink=0
+    end
+end
+
 ---execute the command 
----@param _string string
-function CONSOLE:parse(_string)
+function CONSOLE:parse()
     ---@type string[]
     local list={}
 
-    for i in string.gmatch(_string,"%S+") do
+    for i in string.gmatch(self.text,"%S+") do
         add(list,i)
     end
 
@@ -32,6 +42,32 @@ function CONSOLE:parse(_string)
         local fun_name=list[1]
         self.functions[fun_name](list[2])
     end
+    self.text=""
+end
+
+---draw a line in the console interface
+---@param _text string
+---@param _y number
+function CONSOLE:draw_console_line(_text,_y)
+    love.graphics.setColor({0.0,0.0,0.0})
+    love.graphics.rectangle("fill",0,0,Global.screen.limit_x,12)
+    love.graphics.setColor({1.0,1.0,1.0})
+    TEXT:print(_text,0,_y)
+end
+
+function CONSOLE:text_input()
+    
+end
+
+
+function CONSOLE:draw()
+    self:draw_console_line(self.text,0)
+end
+
+---add a char
+---@param _stri string
+function CONSOLE:write_text(_stri)
+    self.text=self.text.._stri
 end
 
 return CONSOLE

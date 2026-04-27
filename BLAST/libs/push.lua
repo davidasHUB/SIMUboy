@@ -1,3 +1,4 @@
+---@diagnostic disable: cast-local-type, return-type-mismatch
 -- push.lua v0.4
 
 -- Copyright (c) 2020 Ulysse Ramage
@@ -231,6 +232,11 @@ function push:setBorderColor(color, g, b)
   self._borderColor = g and {color, g, b} or color
 end
 
+---return number
+---@param x number
+---@param y number
+---@return integer
+---@return integer
 function push:toGame(x, y)
   x, y = x - self._OFFSET.x, y - self._OFFSET.y
   local normalX, normalY = x / self._GWIDTH, y / self._GHEIGHT

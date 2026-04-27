@@ -45,13 +45,12 @@ function STATE:draw()
     Maid64:apply("start")
         self.image:draw(0,0,1)
         self.current_state:draw()
-        TEXT:print("sans",0,0)
+        self.Console:draw()
     Maid64:apply("end")
     
 end
 
 function STATE:press(_key,_scancode,_isrepeat)
-
     self.current_state:press(_key,_scancode,_isrepeat)
 end
 

@@ -9,6 +9,15 @@ local STATE_ENUM={
 	change_level_size="change size"
 }
 
+---get the mouse pos
+---@return integer
+---@return integer
+local function get_mouse_pos()
+	local mouseX, mouseY = love.mouse.getPosition()
+    mouseX, mouseY = Maid64:toGame(mouseX, mouseY)
+	return flr(mouseX),flr(mouseY)
+end
+
 function Level_Editor_Class:new()
 	self.cam=CAMERA_CLASS()
 	self.target_camera={x=Global.screen.real_center_x,y=Global.screen.real_center_y}
@@ -64,28 +73,28 @@ end
 
 
 function Level_Editor_Class:draw()
-	local mx,my=Maid64.mouse.getPosition()
+	local mx,my=get_mouse_pos()
 	self:render_map()
 	
 	if self.mode~=STATE_ENUM.set_player then
 		self.cursor:draw(mx,my,1)
 	else
-		TEXT:draw("x",mx,my)
+		TEXT:print("x",mx,my)
 	end
 	
-	TEXT:draw(self.mode,0,0)
+	TEXT:print(self.mode,0,0)
 	
 	
 	if self.mode==STATE_ENUM.change_level_size then
-		TEXT:draw("{0/"..self.map.limit_x.."}",0,15)
-		TEXT:draw("{0/"..self.map.limit_y.."}",0,25)
+		TEXT:print("{0/"..self.map.limit_x.."}",0,15)
+		TEXT:print("{0/"..self.map.limit_y.."}",0,25)
 	end 
 	
 	TEXT:draw_in_world("x",self.cam,self.pl.x,self.pl.y)
 	local xx,yy=self:get_mouse_pos()
 	local mpx,mpy=self.to_map(xx,yy)
 	
-	TEXT:draw("x:"..(mpx)..".y:"..(mpy),mx,my)
+	TEXT:print("x:"..(mpx)..".y:"..(mpy),mx,my)
 	
 end
 
@@ -235,7 +244,7 @@ end
 
 
 function Level_Editor_Class:get_mouse_pos()
-	local xx,yy=Maid64.mouse.getPosition()
+	local xx,yy=get_mouse_pos()
 	local cx,cy=xx+self.cam.x,yy+self.cam.y
 	
 	return cx,cy
@@ -280,7 +289,7 @@ end
 function Level_Editor_Class:mouse_unpress(_x,_y,_btn)
 	if _btn==1 then
 		--left_Click_action(self)
-		print("mouse_unpressed")
+		--print("mouse_unpressed")
 	end
 
 
