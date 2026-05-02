@@ -255,9 +255,10 @@ end
 ---@param lua_module string
 function MAP:load_a_map_module(lua_module)
     local data=require(lua_module)
-	
 	self:set_player_cords(data.player.x,data.player.y)
 	self:set_limit(data.map_len)
+	self.spawns={}
+    self.BLOCK_DATA={}
 	
 	for i=1,#data.enemys do
 		local enemy=data.enemys[i]

@@ -22,9 +22,13 @@ CONSOLE.functions = {
             CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
             return
         end
+		
 
-        local str = Level_Editor_Class.map:write_map()
-        local f = FILE_WRITER:open("map_files/" .. _args[1] .. ".lua")
+        local str = EDITOR.map:write_map()
+		local file_path="map_files/" .. _args[1] .. ".lua"
+		print(file_path)
+		
+        local f = FILE_WRITER:open(file_path)
         f:write(str)
         f:close()
     end,
@@ -37,8 +41,8 @@ CONSOLE.functions = {
             return
         end
 
-        Game_Class.map:load_a_map_module("map_files/" .. _args[1])
-        STATE_MANAGER:push_state(Game_Class)
+        GAME.map:load_a_map_module("map_files/" .. _args[1])
+        STATE_MANAGER:push_state(GAME)
     end,
 
     ["print"] = function(_args)
