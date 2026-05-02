@@ -32,19 +32,6 @@ EDITOR=Level_Editor_Class()
 
 --#endregion
 
-local full=false
-
---local screens_sizes={[true]={1920,1080},[false]={1272,720}}
-
-
-local function to_full_screen()
-    full=not full 
-    Maid64:switchFullscreen()
-    --love.window.setFullscreen(full,"desktop")
-    local window_w, window_h = love.graphics.getDimensions()
-    --print(Global.screen.x,Global.screen.y)
-    --Maid64.resize(Global.screen.x*3, Global.screen.y*3)
-end
 
 local function init_rng(_seed)
     Global.seed=os.clock()*10000
@@ -113,9 +100,6 @@ end
 
 function BLAST:press(key, scancode, isrepeat)
     STATE_MANAGER:press(key, scancode, isrepeat)
-    if key=="f" then
-        to_full_screen()
-    end 
 end
 
 function BLAST:un_press(key, scancode)

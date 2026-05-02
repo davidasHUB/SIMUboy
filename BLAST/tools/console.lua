@@ -81,10 +81,20 @@ function CONSOLE:draw_console_line(_text,_y)
     TEXT:print(_text,0,_y)
 end
 
-function CONSOLE:text_input()
-    
+---receive text input 
+---@param text string
+function CONSOLE:text_input(text)
+    local byte=text:byte(1)
+    if not byte or byte<32 or byte>126 then return end 
+    self.text=self.text..text
+
 end
 
+---move cursor pointer
+---@param _key string
+function CONSOLE:move_cursor(_key)
+
+end
 
 function CONSOLE:draw()
     self:draw_console_line(self.text,0)

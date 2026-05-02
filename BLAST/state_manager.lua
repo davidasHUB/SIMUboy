@@ -4,8 +4,25 @@ local STATE={}
     STATE_MANAGER
 ]]--
 
+
+local full=false
+
+--local screens_sizes={[true]={1920,1080},[false]={1272,720}}
+
+
+local function to_full_screen()
+    full=not full 
+    Maid64:switchFullscreen()
+    --love.window.setFullscreen(full,"desktop")
+    local window_w, window_h = love.graphics.getDimensions()
+    --print(Global.screen.x,Global.screen.y)
+    --Maid64.resize(Global.screen.x*3, Global.screen.y*3)
+end
+
+
 STATE.current_state=GAME
 STATE.cmd_active=false
+STATE.new_cmd=false
 STATE.Console=require("BLAST.tools.console")
 ---@type Display
 STATE.image=Display("Background")
@@ -20,6 +37,7 @@ end
 ---updating the current state
 ---@param delta number 
 function STATE:update(delta)
+    if self.cmd_active then return end 
     self.current_state:update(delta)
 end
 
@@ -54,27 +72,54 @@ function STATE:draw()
 end
 
 function STATE:press(_key,_scancode,_isrepeat)
+
+    if _key=="kp1" then
+        self.Console.text=""
+        self.cmd_active=not self.cmd_active 
+
+        if self.cmd_active then
+            self.new_cmd=true 
+        end
+    end
+
+    if self.cmd_active then 
+        self.Console:move_cursor(_key)
+        return 
+    end 
+
+    if _key=="f" then
+        to_full_screen()
+    end 
+
     self.current_state:press(_key,_scancode,_isrepeat)
 end
 
 function STATE:un_press(_key,_scancode)
+    if self.cmd_active then return end 
     self.current_state:un_press(_key,_scancode)
 end
 
 function STATE:mouse_press(_x,_y,_btn)
+    if self.cmd_active then return end 
     self.current_state:mouse_press(_x,_y,_btn)    
 end
 
 function STATE:cmd_text_input(text)
-    if not self.cmd_active then return end 
-
+    if not self.cmd_active then return end
+    if self.new_cmd then
+        self.new_cmd=false
+        return
+    end
+    self.Console:text_input(text)
 end
 
 function STATE:mouse_unpress(_x,_y,_btn)
+    if self.cmd_active then return end 
     self.current_state:mouse_unpress(_x,_y,_btn)    
 end
 
 function STATE:mouse_scroll(_x,_y)
+    if self.cmd_active then return end 
 	self.current_state:mouse_scroll(_x,_y)
 end 
 
