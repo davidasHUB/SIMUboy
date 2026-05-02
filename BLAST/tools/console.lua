@@ -1,6 +1,8 @@
 ---@class CONSOLE
 local CONSOLE = {}
 
+local color_poison_green = {64,253,20}
+
 local TYPE_ERROR = {
     LOW_ARGS = "expected more args"
 }
@@ -37,7 +39,18 @@ CONSOLE.functions = {
 
         Game_Class.map:load_a_map_module("map_files/" .. _args[1])
         STATE_MANAGER:push_state(Game_Class)
-    end
+    end,
+
+    ["print"] = function(_args)
+        if #_args == 0 then
+            CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
+            return
+        end
+
+       print(table.concat(_args," "))
+    end,
+
+
 }
 
 function CONSOLE:catch_error(_type)
@@ -70,6 +83,8 @@ function CONSOLE:parse()
     end
 
     self.text = ""
+    self.index=#self.text
+    self.selection=nil
 end
 
 ---draw a line in the console interface
@@ -80,14 +95,13 @@ function CONSOLE:draw_console_line(_text, _y)
     love.graphics.rectangle("fill", 0, 0, Global.screen.limit_x, 12)
     love.graphics.setColor({ 1.0, 1.0, 1.0 })
     TEXT:print(_text, 0, _y)
-    love.graphics.setColor(0.40, 0.40, 0.55)
+    love.graphics.setColor(color_poison_green)
    
-    --local cx =10+TEXT.normal_font:getWidth(self.text:sub(1,self.index))
-    love.graphics.setColor(1.0, 0.0, 0.0)
-    love.graphics.setLineWidth(2)
-    love.graphics.line(0, 12, 0, 12)
+    local cursor_x=TEXT.normal_font:getWidth(self.text:sub(1,self.index))
+    love.graphics.rectangle("fill", cursor_x, 0, 1, 12)
+    
    
-
+    love.graphics.setColor({ 1.0, 1.0, 1.0 })
 end
 
 ---return the range based on index and selection if not nil
@@ -166,6 +180,8 @@ function CONSOLE:move_cursor(_key)
                 self.index=self.index-1
             end
         end
+    elseif _key=="return" then
+       CONSOLE:parse()
     end
 end
 
