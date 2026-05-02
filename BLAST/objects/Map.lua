@@ -366,9 +366,9 @@ function MAP:write_map()
 	local _enemy="\tenemys={\n"
 	
 
-    for x = 1, self.limit_x do 
+    for x = -1, self.limit_x do 
         local _line_table="\t\t{"
-        for y = 1, self.limit_y do
+        for y = 0, self.limit_y do
             
             local value=self:exist(x,y)
             _line_table=_line_table..(value==nil and 0 or value)

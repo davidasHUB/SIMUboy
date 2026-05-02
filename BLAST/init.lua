@@ -27,6 +27,8 @@ require("BLAST/level_editor")
 
 GAME=Game_Class()
 MENU=Menu_Class()
+
+---@type Level_Editor_Class
 EDITOR=Level_Editor_Class()
 
 

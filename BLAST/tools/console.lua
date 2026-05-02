@@ -26,7 +26,6 @@ CONSOLE.functions = {
 
         local str = EDITOR.map:write_map()
 		local file_path="map_files/" .. _args[1] .. ".lua"
-		print(file_path)
 		
         local f = FILE_WRITER:open(file_path)
         f:write(str)
@@ -42,9 +41,12 @@ CONSOLE.functions = {
         end
 
         GAME.map:load_a_map_module("map_files/" .. _args[1])
+        STATE_MANAGER.cmd_active=false
+        CONSOLE:all_clear()
         STATE_MANAGER:push_state(GAME)
     end,
-
+    ---print to the cmd
+    ---@param _args string[]
     ["print"] = function(_args)
         if #_args == 0 then
             CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
@@ -54,8 +56,26 @@ CONSOLE.functions = {
        print(table.concat(_args," "))
     end,
 
+    ---load and a map file
+    ---@param _args string[]
+    ["edit"]=function(_args)
+        if #_args == 0 then
+            CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
+            return
+        end
+        STATE_MANAGER.cmd_active=false
+        EDITOR.map:load_a_map_module("map_files/" .._args[1])
+        STATE_MANAGER:push_state(EDITOR)
+    end
+
 
 }
+
+function CONSOLE:all_clear()
+    self.text = ""
+    self.index=#self.text
+    self.selection=nil
+end
 
 function CONSOLE:catch_error(_type)
     add(self.stack, "[error]:" .. _type)
@@ -85,10 +105,7 @@ function CONSOLE:parse()
     if self.functions[cmd_name] then
         self.functions[cmd_name](args)
     end
-
-    self.text = ""
-    self.index=#self.text
-    self.selection=nil
+    self:all_clear()
 end
 
 ---draw a line in the console interface
