@@ -55,6 +55,15 @@ sign=function(num)
 	return num>0 and 1 or num<0 and -1 or 0
 end
 
+---clamp a value to a certain range
+---@param value number
+---@param min_value number
+---@param max_value number
+---@return number
+clamp=function(value,min_value,max_value)
+	return math.max(min_value,math.min(max_value,value))
+end
+
 ---split a text into a table
 ---@param txt string
 ---@param sep string

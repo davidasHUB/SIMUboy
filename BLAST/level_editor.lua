@@ -15,7 +15,7 @@ local STATE_ENUM={
 local function get_mouse_pos()
 	local mouseX, mouseY = love.mouse.getPosition()
     mouseX, mouseY = Maid64:toGame(mouseX, mouseY)
-	return flr(mouseX),flr(mouseY)
+	return flr(mouseX or 0),flr(mouseY or 0)
 end
 
 function Level_Editor_Class:new()

@@ -34,3 +34,6 @@ function love.wheelmoved(x, y)
 	BLAST:mouse_scroll(x,y)
 end
 
+function love.textinput(t)
+	BLAST:text_input(t)
+end 

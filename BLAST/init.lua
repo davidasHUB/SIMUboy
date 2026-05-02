@@ -134,3 +134,7 @@ end
 function BLAST:mouse_scroll(_x,_y)
     STATE_MANAGER:mouse_scroll(_x,_y)
 end
+
+function BLAST:text_input(t)
+    STATE_MANAGER:cmd_text_input(t)
+end

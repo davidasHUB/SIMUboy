@@ -1,26 +1,47 @@
 local CONSOLE={}
+
+local TYPE_ERROR={
+    LOW_ARGS="expected more args"
+}
+
+
 CONSOLE.text=""
 CONSOLE.blink=0
 CONSOLE.index=1
 CONSOLE.stack={}
 CONSOLE.functions={
     ---save map file from level editor
-    ---@param _arg string
-    ["save"]=function(_arg)
+    ---@param _args string[]
+    ["save"]=function(_args)
+
+        if #_args==0 then
+            CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
+            return
+        end
+
         local str=Level_Editor_Class.map:write_map()
-        local f=FILE_WRITER:open("map_files/".._arg..".lua")
+        local f=FILE_WRITER:open("map_files/".._args[1]..".lua")
         f:write(str)
         f:close()
     end,
 
     ---load map file
-    ---@param _arg string
-    ["load"]=function(_arg)
-        Game_Class.map:load_a_map_module("map_files/".._arg)
+    ---@param _args string[]
+    ["load"]=function(_args)
+        
+        if #_args==0 then
+            CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
+            return
+        end
+
+        Game_Class.map:load_a_map_module("map_files/".._args[1])
         STATE_MANAGER:push_state(Game_Class)
     end
 }
 
+function CONSOLE:catch_error(_type)
+    add(self.stack,"[error]:".._type)
+end
 
 function CONSOLE:blink(dt)
     self.blink=self.blink+dt
@@ -32,16 +53,21 @@ end
 ---execute the command 
 function CONSOLE:parse()
     ---@type string[]
-    local list={}
-
+    local args={}
+    local cmd_name=""
+    
     for i in string.gmatch(self.text,"%S+") do
-        add(list,i)
+        if cmd_name=="" then
+            cmd_name=i
+        else
+            add(args,i)
+        end
     end
 
-    if #list>1 then
-        local fun_name=list[1]
-        self.functions[fun_name](list[2])
+    if self.functions[cmd_name] then
+        self.functions[cmd_name](args)
     end
+
     self.text=""
 end
 

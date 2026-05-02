@@ -5,6 +5,7 @@ local STATE={}
 ]]--
 
 STATE.current_state=GAME
+STATE.cmd_active=false
 STATE.Console=require("BLAST.tools.console")
 ---@type Display
 STATE.image=Display("Background")
@@ -45,7 +46,9 @@ function STATE:draw()
     Maid64:apply("start")
         self.image:draw(0,0,1)
         self.current_state:draw()
-        self.Console:draw()
+        if self.cmd_active then 
+            self.Console:draw()
+        end 
     Maid64:apply("end")
     
 end
@@ -62,6 +65,10 @@ function STATE:mouse_press(_x,_y,_btn)
     self.current_state:mouse_press(_x,_y,_btn)    
 end
 
+function STATE:cmd_text_input(text)
+    if not self.cmd_active then return end 
+
+end
 
 function STATE:mouse_unpress(_x,_y,_btn)
     self.current_state:mouse_unpress(_x,_y,_btn)    
