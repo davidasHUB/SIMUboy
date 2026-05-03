@@ -64,7 +64,7 @@ CONSOLE.functions = {
             return
         end
         STATE_MANAGER.cmd_active=false
-        EDITOR.map:load_a_map_module("map_files/" .._args[1])
+        EDITOR:force_map_load("map_files/" .._args[1])
         STATE_MANAGER:push_state(EDITOR)
     end
 

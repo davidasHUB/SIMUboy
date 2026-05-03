@@ -7,7 +7,7 @@ Global.block_size=16
 Global.gravity=750
 Global.seed=0
 --424/y=240
-Global.console=true
+Global.console=false
 --320/240 
 --256x224
 Global.screen={
@@ -126,7 +126,7 @@ function load_img(source)
     return image
 end
 
-Maid64=require "BLAST.libs.push" 
+Maid64=require "BLAST.libs.pixel" 
 local class=require "BLAST/libs/classic"
 
 --- @param table table

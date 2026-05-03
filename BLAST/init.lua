@@ -46,12 +46,13 @@ local function setup()
     love.graphics.setLineWidth(1)
     love.graphics.setLineStyle("rough")
     love.graphics.setDefaultFilter("nearest", "nearest")
-    Maid64:setupScreen(Global.screen.limit_x,Global.screen.limit_y,Global.screen.limit_x*2,Global.screen.limit_y*2,{
-        fullscreen=false,
-        resizable = false,
-        pixelperfect = true
-    })
-    Maid64:setBorderColor({0,0,0})
+    --Maid64:setupScreen(Global.screen.limit_x,Global.screen.limit_y,Global.screen.limit_x*3,Global.screen.limit_y*3,{
+    --    fullscreen=false,
+    --    resizable = false,
+    --    pixelperfect = true
+    --})
+    --Maid64:setBorderColor({0,0,0})
+	Maid64.load(3)
     FILE_WRITER:set_directory('')
     --love.window.setFullscreen(true,"desktop")
 end
@@ -68,8 +69,8 @@ local function verify_args(arg)
     
     for i=1,#arg do 
         local str=arg[i]
-        if str=="sub_imagens" then 
-            get_sub_imagens=true 
+        if str=="-debug_mode" then 
+            Global.console=true 
         end 
     end
     

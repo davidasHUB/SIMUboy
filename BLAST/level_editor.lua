@@ -37,6 +37,15 @@ function Level_Editor_Class:change_mode(_mode)
 	self.mode=_mode
 end
 
+function Level_Editor_Class:force_map_load(_map_name)
+	self.map:load_a_map_module(_map_name)
+	
+	self.pl.x=self.map.player.x
+	self.pl.y=self.map.player.y
+	
+end
+
+
 function Level_Editor_Class:init()
 	self.cursor:set_frame(1)
 	self.mode=STATE_ENUM.block_select

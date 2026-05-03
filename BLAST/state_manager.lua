@@ -12,7 +12,7 @@ local full=false
 
 local function to_full_screen()
     full=not full 
-    Maid64:switchFullscreen()
+    Maid64.toggle_fullscreen()
     --love.window.setFullscreen(full,"desktop")
     local window_w, window_h = love.graphics.getDimensions()
     --print(Global.screen.x,Global.screen.y)
@@ -37,6 +37,7 @@ end
 ---updating the current state
 ---@param delta number 
 function STATE:update(delta)
+	Maid64.update(delta)
     if self.cmd_active then return end 
     self.current_state:update(delta)
 end
@@ -60,20 +61,21 @@ function STATE:draw()
     --Maid64.start_shadow()
         --self.current_state:draw_shadow()
     --Maid64.finish_shadow(self.image)
-
-    Maid64:apply("start")
+	Maid64.start()
+    --Maid64:apply("start")
         self.image:draw(0,0,1)
         self.current_state:draw()
         if self.cmd_active then 
             self.Console:draw()
         end 
-    Maid64:apply("end")
+	Maid64.stop()
+    --Maid64:apply("end")
     
 end
 
 function STATE:press(_key,_scancode,_isrepeat)
 
-    if _key=="kp1" then
+    if _key=="kp1" and Global.console then
         self.Console.text=""
         self.cmd_active=not self.cmd_active 
 
