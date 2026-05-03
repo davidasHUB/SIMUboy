@@ -13,8 +13,7 @@ local STATE_ENUM={
 ---@return integer
 ---@return integer
 local function get_mouse_pos()
-	local mouseX, mouseY = love.mouse.getPosition()
-    mouseX, mouseY = Maid64:toGame(mouseX, mouseY)
+	local mouseX, mouseY = Maid64.mouse.x,Maid64.mouse.y
 	return flr(mouseX or 0),flr(mouseY or 0)
 end
 

@@ -19,6 +19,8 @@ Global.screen={
 	real_center_y=240/2
 }
 
+Global.args={}
+
 Global.shadow_offset=4
 
 

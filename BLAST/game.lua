@@ -26,6 +26,8 @@ function Game_Class:new()
     self:init()
 end
 
+
+
 function Game_Class:give_map(_map)
 	self.map=_map
 	self.custom_map=true

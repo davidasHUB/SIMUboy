@@ -42,7 +42,7 @@ local love = love
 -- * Improved Debug Message Function
 local function dprint(...)
   if m.debug then
-    print(m._NAME .. ": ", unpack({...}))
+    print(m._NAME .. ": ", table.unpack({...}))
   end
 end
 
@@ -393,8 +393,8 @@ end
 
 
 -- Name of table to hold canvas screenshots
-local name_screenshots = "screenshot_table"
-m[name_screenshots] = {}
+--local "screenshot_table" = "screenshot_table"
+m["screenshot_table"] = {}
 
 
 -- Capture a screenshot, with a name.
@@ -402,27 +402,27 @@ m[name_screenshots] = {}
 function m.capture_canvas(name)
   name = name or "default"
   local capture = m.canvas:newImageData( 1, 1, 0, 0, base.width, base.height )
-  m[name_screenshots][name] = love.graphics.newImage(capture)
+  m["screenshot_table"][name] = love.graphics.newImage(capture)
 end
 
 
 -- Erases all screenshots
 function m.flush_capture()
-  m[name_screenshots] = {}
+  m["screenshot_table"] = {}
 end
 
 
 -- Erases a screenshot.
 function m.remove_capture(name)
   name = name or "default"
-  m[name_screenshots][name] = nil
+  m["screenshot_table"][name] = nil
 end
 
 
 -- Check to see if the screenshot/bank exists, recommended before trying to draw
 function m.check_capture(name)
   name = name or "default"
-  if m[name_screenshots][name] ~= nil then return true else return false end
+  if m["screenshot_table"][name] ~= nil then return true else return false end
 end
 
 
@@ -430,7 +430,7 @@ end
 function m.draw_capture(name, ...)
   name = name or "default"
   if m.check_capture(name) then
-    love.graphics.draw(m[name_screenshots][name], unpack({...}))
+    love.graphics.draw(m["screenshot_table"][name], table.unpack({...}))
   end
 end
 

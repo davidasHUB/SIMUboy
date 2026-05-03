@@ -271,7 +271,7 @@ function MAP:load_a_map_module(lua_module)
         for y=1,h do
             local block=data.block_data[x][y]
             if block ~= 0 then
-                self:add_block(x-1,y,block) 
+                self:add_block(x-2,y-1,block) 
             end
 
         end

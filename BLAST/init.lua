@@ -65,8 +65,10 @@ BLAST=STATE_CLASS:extend()
 ---apply the args
 ---@param arg table<string>
 local function verify_args(arg)
-    local get_sub_imagens=false
     
+	local get_sub_imagens=false
+    
+
     for i=1,#arg do 
         local str=arg[i]
         if str=="-debug_mode" then 
