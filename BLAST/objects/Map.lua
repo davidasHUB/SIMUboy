@@ -28,6 +28,7 @@ local block_type={
 function MAP:new()
     self.name="NONE"
     self.player={x=0,y=0}
+    self.original_w=0
     self.limit_x=0
     self.limit_y=0
 
@@ -44,7 +45,7 @@ function MAP:new()
 end
 
 function MAP:get_limit()
-	return self.limit_x,self.limit_y
+	return self.original_w,self.limit_y
 end
 
 
@@ -52,15 +53,17 @@ function MAP:add_limit_x_by_defalt(_x)
 	
 	if (self.limit_x+_x)<limit_in_blocks[1] then
 		self.limit_x=limit_in_blocks[1]
+        self.original_w=limit_in_blocks[1]
 		return
 	end
 	
 	
 	self.limit_x=self.limit_x+_x
+    self.original_w=self.limit_x+1
 end
 
 function MAP:set_limit(_len)
-	self.limit_x=_len.x
+	self.limit_x=_len.x-1
 	self.limit_y=_len.y
 end 
 
@@ -189,9 +192,9 @@ end
 function MAP:load_map_module(lua_module)
     ---@type module_map
 	local data=require(lua_module)
-	
 	self:set_player_cords(data.player.x,data.player.y)
 	self:set_limit(data.map_len)
+ 
 	
 	for i=1,#data.enemys do
 		local enemy=data.enemys[i]
@@ -202,6 +205,7 @@ function MAP:load_map_module(lua_module)
 		local block=data.block_data[i]
 		self:add_block(block[1],block[2],block[3])
 	end
+    
 	
 end
 ---load a map from A lua module
@@ -216,6 +220,7 @@ function MAP:load_a_map_module(lua_module)
     self.name=lua_module
 	self:set_player_cords(data.player.x,data.player.y)
 	self:set_limit(data.map_len)
+    self.original_w=self.limit_x
 	self.spawns={}
     self.BLOCK_DATA={}
 	
@@ -235,6 +240,7 @@ function MAP:load_a_map_module(lua_module)
 
         end
     end
+    self.limit_x=self.limit_x-1
     
 end
 
@@ -317,15 +323,16 @@ end
 
 
 function MAP:write_map()
-   
+
+
 	local _text="return{\n"
 	local _player="\tplayer="
 	local _map="\tblock_data={\n"
-	local _limit="\tmap_len="..string.format(vector_txt,self.limit_x,self.limit_y) 
+	local _limit="\tmap_len="..string.format(vector_txt,self.original_w+1,self.limit_y) 
 	local _enemy="\tenemys={\n"
 	
 
-    for x = -1, self.limit_x do 
+    for x = -1, self.original_w+1 do 
         local _line_table="\t\t{"
         for y = 0, self.limit_y do
             

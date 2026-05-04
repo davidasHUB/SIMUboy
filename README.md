@@ -20,3 +20,5 @@ git commit -m "commit msg"
 
 # sync changes to github 
 git push origin main
+
+# fix the from the list to dict conversion 
