@@ -1,6 +1,6 @@
 ---@class Level_Editor_Class:STATE_CLASS
 Level_Editor_Class=STATE_CLASS:extend()
-
+Level_Editor_Class.name="editor"
 
 local STATE_ENUM={
 	block_select="{select}",
@@ -38,10 +38,10 @@ end
 
 function Level_Editor_Class:force_map_load(_map_name)
 	self.map:load_a_map_module(_map_name)
-	
+	self.map.name=_map_name
+	--print(self.map)
 	self.pl.x=self.map.player.x
 	self.pl.y=self.map.player.y
-	
 end
 
 

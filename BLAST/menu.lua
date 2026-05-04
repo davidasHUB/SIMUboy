@@ -1,9 +1,11 @@
-
+---@class Menu_Class
 Menu_Class=STATE_CLASS:extend()
+Menu_Class.name="menu"
 
 function Menu_Class:new()
 
 end
+
 
 function Menu_Class:init()
 	self.Menu_Class_list={}

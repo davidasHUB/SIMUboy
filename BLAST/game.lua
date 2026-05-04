@@ -3,7 +3,7 @@ local Screens= require "BLAST/screen_manager/screens"
 
 ---@class Game_Class:STATE_CLASS
 Game_Class=STATE_CLASS:extend()
-
+CAMERA_CLASS.name="game"
 
 function Game_Class:new()
      ---@class PLAYER
@@ -14,7 +14,7 @@ function Game_Class:new()
 	self.map=MAP()
 
 	self.cam=CAMERA_CLASS()
-	self.map:load_a_map_module("map_files/main_map")
+	self.map:load_a_map_module("main_map")
     
 	self.custom_map=false
 	

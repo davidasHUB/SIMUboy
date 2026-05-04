@@ -1,7 +1,7 @@
 ---@class CONSOLE
 local CONSOLE = {}
 
-local color_poison_green = {64,253,20}
+local color_poison_green = { 64, 253, 20 }
 
 local TYPE_ERROR = {
     LOW_ARGS = "expected more args"
@@ -19,14 +19,24 @@ CONSOLE.functions = {
     ---@param _args string[]
     ["save"] = function(_args)
         if #_args == 0 then
-            CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
-            return
+            if STATE_MANAGER.current_state.name ~= "editor" then
+                CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
+            else
+                local name = EDITOR.map.name
+                local str = EDITOR.map:write_map()
+                local file_path = "map_files/" ..name.. ".lua"
+                local f = FILE_WRITER:open(file_path)
+                f:write(str)
+                f:close()
+                
+            end
+            return 
         end
-		
+
 
         local str = EDITOR.map:write_map()
-		local file_path="map_files/" .. _args[1] .. ".lua"
-		
+        local file_path = "map_files/" .. _args[1] .. ".lua"
+
         local f = FILE_WRITER:open(file_path)
         f:write(str)
         f:close()
@@ -39,9 +49,10 @@ CONSOLE.functions = {
             CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
             return
         end
-
-        GAME.map:load_a_map_module("map_files/" .. _args[1])
-        STATE_MANAGER.cmd_active=false
+        
+        GAME.map:load_a_map_module(_args[1])
+        GAME:init()
+        STATE_MANAGER.cmd_active = false
         CONSOLE:all_clear()
         STATE_MANAGER:push_state(GAME)
     end,
@@ -53,18 +64,18 @@ CONSOLE.functions = {
             return
         end
 
-       print(table.concat(_args," "))
+        print(table.concat(_args, " "))
     end,
 
     ---load and a map file
     ---@param _args string[]
-    ["edit"]=function(_args)
+    ["edit"] = function(_args)
         if #_args == 0 then
             CONSOLE:catch_error(TYPE_ERROR.LOW_ARGS)
             return
         end
-        STATE_MANAGER.cmd_active=false
-        EDITOR:force_map_load("map_files/" .._args[1])
+        STATE_MANAGER.cmd_active = false
+        EDITOR:force_map_load(_args[1])
         STATE_MANAGER:push_state(EDITOR)
     end
 
@@ -73,8 +84,8 @@ CONSOLE.functions = {
 
 function CONSOLE:all_clear()
     self.text = ""
-    self.index=#self.text
-    self.selection=nil
+    self.index = #self.text
+    self.selection = nil
 end
 
 function CONSOLE:catch_error(_type)
@@ -117,11 +128,11 @@ function CONSOLE:draw_console_line(_text, _y)
     love.graphics.setColor({ 1.0, 1.0, 1.0 })
     TEXT:print(_text, 0, _y)
     love.graphics.setColor(color_poison_green)
-   
-    local cursor_x=TEXT.normal_font:getWidth(self.text:sub(1,self.index))
+
+    local cursor_x = TEXT.normal_font:getWidth(self.text:sub(1, self.index))
     love.graphics.rectangle("fill", cursor_x, 0, 1, 12)
-    
-   
+
+
     love.graphics.setColor({ 1.0, 1.0, 1.0 })
 end
 
@@ -153,15 +164,14 @@ function CONSOLE:text_input(text)
     local byte = text:byte(1)
     if not byte or byte < 32 or byte > 126 then return end
     delete_selection(self)
-    self.text=self.text:sub(1,self.index)..text..self.text:sub(self.index+1)
-    self.index=self.index+#text
-    self.blink=0
+    self.text = self.text:sub(1, self.index) .. text .. self.text:sub(self.index + 1)
+    self.index = self.index + #text
+    self.blink = 0
 end
 
 ---move cursor pointer
 ---@param _key string
 function CONSOLE:move_cursor(_key)
-
     --local crtl = love.keyboard.isDown("lctrl", "rctrl")
     local shift = love.keyboard.isDown("lshift", "rshift")
     --self.blink = 0
@@ -194,15 +204,15 @@ function CONSOLE:move_cursor(_key)
                 self.index = clamp(self.index + 1, 0, #self.text)
             end
         end
-    elseif _key=="backspace" then
+    elseif _key == "backspace" then
         if not delete_selection(self) then
-            if self.index>0 then
-                self.text=self.text:sub(1,self.index-1)..self.text:sub(self.index+1)
-                self.index=self.index-1
+            if self.index > 0 then
+                self.text = self.text:sub(1, self.index - 1) .. self.text:sub(self.index + 1)
+                self.index = self.index - 1
             end
         end
-    elseif _key=="return" then
-       CONSOLE:parse()
+    elseif _key == "return" then
+        CONSOLE:parse()
     end
 end
 

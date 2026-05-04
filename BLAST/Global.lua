@@ -135,3 +135,13 @@ local class=require "BLAST/libs/classic"
 function Class(table)
 	return class:extend(table)
 end
+
+---returns a lua module data
+---@param path string
+---@return nil|table
+---@return string|nil
+function load_lua_module(path)
+	local data,err=love.filesystem.load(path)
+	if not data then return nil,err end 
+	return data(),nil
+end

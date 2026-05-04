@@ -25,9 +25,10 @@ require("BLAST/game")
 require("BLAST/menu")
 require("BLAST/level_editor")
 
+---@type Game_Class
 GAME=Game_Class()
+---@type Menu_Class
 MENU=Menu_Class()
-
 ---@type Level_Editor_Class
 EDITOR=Level_Editor_Class()
 

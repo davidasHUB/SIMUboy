@@ -1,6 +1,6 @@
 ---@class STATE_CLASS:Object
 STATE_CLASS=Class{}
-
+STATE_CLASS.name="NONE"
 STATE_CLASS.input=INPUT
 STATE_CLASS.input:init(LOADER.give_input())
 

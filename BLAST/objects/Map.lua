@@ -26,7 +26,7 @@ local block_type={
 
 
 function MAP:new()
-    
+    self.name="NONE"
     self.player={x=0,y=0}
     self.limit_x=0
     self.limit_y=0
@@ -173,9 +173,6 @@ function MAP:set_player_cords(_x,_y)
 	self.player.y=_y
 end
 
-
-
-
 ---return the position in tile/MAP space
 ---@param _x number
 ---@param _y number
@@ -183,50 +180,6 @@ end
 ---@return integer
 function MAP.to_map(_x,_y)
     return flr(_x/Global.block_size),flr(_y/Global.block_size)
-end 
-
-local function out_image(_x,_y,_w,_h)
-	return(_x<0 or _y<0 or _x>_w or _y>_h)
-end 
-
-
-local function pipe_enum(_data,_x,_y,_w,_h)
-	
-	local right=false
-	local down=false
-	
-	local enum=2
-	
-	if not out_image(_x-1,_y,_w,_h) then
-		local r, g, b = _data:getPixel(_x-1,_y)
-        local pixel=block_type[r.."/"..g.."/"..b]
-		
-		if pixel=="pipe" then
-			right=true
-		end 
-	end 
-	
-	if not out_image(_x,_y-1,_w,_h) then
-		local r, g, b = _data:getPixel(_x,_y-1)
-        local pixel=block_type[r.."/"..g.."/"..b]
-		
-		if pixel=="pipe" then
-			down=true
-		end 
-	end
-	
-	if down and right then
-		enum=5
-	elseif right then
-		enum=3
-	elseif down then 
-		enum=4
-	end 
-	
-	
-	
-	
-	return enum
 end 
 
 
@@ -254,7 +207,13 @@ end
 ---load a map from A lua module
 ---@param lua_module string
 function MAP:load_a_map_module(lua_module)
-    local data=require(lua_module)
+    local data,err=load_lua_module("map_files/"..lua_module..".lua")
+    --self.name=split(l)
+    if data==nil then
+        print(err)
+        return 
+    end
+    self.name=lua_module
 	self:set_player_cords(data.player.x,data.player.y)
 	self:set_limit(data.map_len)
 	self.spawns={}
