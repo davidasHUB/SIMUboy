@@ -36,4 +36,4 @@ end
 
 function love.textinput(t)
 	BLAST:text_input(t)
-end 
+end
