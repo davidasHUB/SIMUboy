@@ -248,17 +248,24 @@ end
 
 -- This function is sets the game to full-screen or returns to windowed mode.
 function m.toggle_fullscreen()
-    if love.window.getFullscreen() == false then
-        local full_scale = m.maxScale
-        if pixel_perfect_fullscreen then 
-          full_scale = math.floor(m.maxScale)
-        end
-        m.set_game_scale(full_scale)
-        love.window.setFullscreen(true, "desktop")
-    else
-        m.set_game_scale(math.floor(m.maxWindowScale))
-        love.window.setFullscreen(false)
-    end
+  if not love.window.getFullscreen() then
+    m.window_scale = m.scale
+    love.window.setFullscreen(true, "desktop")
+
+    local w, h = love.graphics.getDimensions()
+    local s = math.min(w / base.width, h / base.height)
+    if pixel_perfect_fullscreen then s = math.floor(s) end
+
+    m.scale = s
+    m.offset = {
+      x = math.floor((w - base.width * s) / 2),
+      y = math.floor((h - base.height * s) / 2)
+    }
+  else
+    love.window.setFullscreen(false)
+    m.set_game_scale(m.window_scale)
+    m.offset = { x = 0, y = 0 }
+  end
 end
 
 

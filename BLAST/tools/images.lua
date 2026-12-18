@@ -13,10 +13,10 @@ end
 
 function ATLAS:sub_image_len(_name)
 	return #self.serial[_name]
-end 
+end
 
 function ATLAS:extract()
-    
+  
 end
 
 
@@ -27,14 +27,15 @@ end
 ---@param _y number
 ---@param flip integer
 function ATLAS:draw_quad(name,_x,_y,flip)
-    
+
     local anim=self.serial[name]
     local image_w,image_h=self.image:getDimensions()
     local fac=sign((-flip)+1)
-	
+
 	self.quad:setViewport(anim.x,anim.y,anim.w,anim.h,image_w,image_h)
     love.graphics.draw(self.image,self.quad,_x,_y,0,flip,1,(anim.w*fac),0)
 end
+
 
 ---draw a quad
 --- flip must be 1 or -1 

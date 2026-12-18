@@ -1,22 +1,22 @@
 ---@diagnostic disable: lowercase-global
 
 ---@alias vector2 {x:integer,y:integer}
+local SCREEN_W, SCREEN_H = 424, 300
 
 Global={}
 Global.block_size=16
 Global.gravity=750
 Global.seed=0
---424/y=240
+
 Global.console=false
---320/240 
---256x224
+
 Global.screen={
-	x=424,
-	y=240,
-	limit_x=424,
-	limit_y=240,
-	real_center_x=424/2,
-	real_center_y=240/2
+    x=SCREEN_W,
+    y=SCREEN_H,
+    limit_x=SCREEN_W,
+    limit_y=SCREEN_H,
+    real_center_x=SCREEN_W/2,
+    real_center_y=SCREEN_H/2   -- agora 135
 }
 
 Global.args={}

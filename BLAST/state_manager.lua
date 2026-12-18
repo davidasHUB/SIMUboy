@@ -5,20 +5,12 @@ local STATE={}
 ]]--
 
 
-local full=false
-
 --local screens_sizes={[true]={1920,1080},[false]={1272,720}}
 
 
-local function to_full_screen()
-    full=not full 
+local function toggle_fullscreen()
     Maid64.toggle_fullscreen()
-    --love.window.setFullscreen(full,"desktop")
-    local window_w, window_h = love.graphics.getDimensions()
-    --print(Global.screen.x,Global.screen.y)
-    --Maid64.resize(Global.screen.x*3, Global.screen.y*3)
 end
-
 
 STATE.current_state=GAME
 STATE.cmd_active=false
@@ -63,7 +55,9 @@ function STATE:draw()
     --Maid64.finish_shadow(self.image)
 	Maid64.start()
     --Maid64:apply("start")
-        self.image:draw(0,0,1)
+        love.graphics.setColor(1.0,0.0,0.0)
+        love.graphics.rectangle("fill",0,0, Global.screen.limit_x,Global.screen.limit_y )
+        love.graphics.setColor(1.0,1.0,1.0)
         self.current_state:draw()
         if self.cmd_active then 
             self.Console:draw()
@@ -90,7 +84,7 @@ function STATE:press(_key,_scancode,_isrepeat)
     end 
 
     if _key=="f" then
-        to_full_screen()
+        toggle_fullscreen()
     end 
 
     self.current_state:press(_key,_scancode,_isrepeat)

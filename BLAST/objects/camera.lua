@@ -65,10 +65,10 @@ end
 ---returns the position in camera space
 ---@param _x number
 ---@param _y number
----@return number?
----@return number?
+---@return number
+---@return number
 function CAMERA_CLASS:in_world(_x,_y)
 	local xx,yy=int(self.x),int(self.y)
-	return int(_x-xx),int(_y-yy)
+	return int(_x-xx) or 0,int(_y-yy) or 0
 end
 

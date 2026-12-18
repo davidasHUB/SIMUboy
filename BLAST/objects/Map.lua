@@ -29,8 +29,8 @@ function MAP:new()
     self.name="NONE"
     self.player={x=0,y=0}
     self.original_w=0
-    self.limit_x=0
-    self.limit_y=0
+    self.limit_x=limit_in_blocks[1]
+    self.limit_y=limit_in_blocks[2]
 
     self.block=Frame_picker("wall")
     self.block:set_frame(1)
